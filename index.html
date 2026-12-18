@@ -1,0 +1,494 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>TFC QuickConfig | Team Fortress Classic bind editor</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#121416;color:#f4f2ec;font:15px "Segoe UI",sans-serif;--orange:#ffa26a;--line:#323538;color-scheme:dark}
+header,section,footer,.row,.bar,nav button{display:flex;align-items:center;gap:12px}header{height:84px;border-bottom:1px solid var(--line);padding:0 4vw;background:#191b1e}
+b{font-size:21px;letter-spacing:-.6px}b span{color:var(--orange)}svg{width:38px}small,p,#count{color:#abb0b5;line-height:1.5}small{display:block;font-size:13px}
+button,input,select{font:inherit;background:#24272b;border:1px solid #393d42;padding:10px 16px;border-radius:8px;color:inherit}button{cursor:pointer;font-weight:600}button:hover{border-color:var(--orange);color:var(--orange)}button:disabled{opacity:.42;cursor:default}.primary,.primary:hover{color:#25180e;background:var(--orange);border-color:transparent}.primary:hover{background:#ffb688}
+#count,.key,.push{margin-left:auto}main{max-width:1050px;margin:36px auto;display:grid;grid-template-columns:205px 1fr;gap:48px;padding:0 28px}
+nav strong,.bar{display:block;font-size:11px;color:#949ba2;text-transform:uppercase;letter-spacing:1.7px;font-weight:700;margin:20px 12px 9px}nav strong:first-child{margin-top:0}
+nav button{width:100%;padding:9px 12px;border:none;background:none;color:#c1c5ca;text-align:left;font-weight:500}nav button.active{background:#392b24;color:var(--orange);box-shadow:inset 3px 0 var(--orange)}nav button span{margin-left:auto;font-size:12px;opacity:.75}
+h1{font-size:30px;letter-spacing:-1px;margin:0}p{margin:6px 0 22px}input{width:215px;background:#1b1e21}
+.row{padding:15px 20px;border-bottom:1px solid var(--line);min-height:67px;background:#1d2023;font-weight:500}.row:last-child{border:none}.row:hover{background:#222529}.key{min-width:85px;padding:7px 13px;font-size:14px;box-shadow:0 3px #101113;background:#303439;border-color:#484d53}.changed{color:var(--orange);border-color:#ad6a40}
+article{border-radius:13px;overflow:hidden;border:1px solid var(--line)}.bar{display:flex;margin:0;padding:13px 20px;background:#25282c}em{font-style:normal;font-size:12px;color:var(--orange)}footer{margin-top:18px}dialog{background:#202327;border:1px solid #45494d;border-radius:16px;width:420px;padding:28px}dialog::backdrop{background:#08090bbd}h2{margin:0 0 12px}select{max-width:100%}details{font-size:14px;color:#abb0b5;margin-top:24px;line-height:1.6}summary{cursor:pointer}#list:empty:after{content:'No matching actions';display:block;padding:25px}
+@media(max-width:760px){main{display:block;margin:15px auto;padding:0 14px}nav{display:flex;overflow:auto;white-space:nowrap;margin-bottom:20px}nav strong,nav span,header small,#count{display:none}section{flex-wrap:wrap}header{padding:10px;height:auto;gap:6px}header button{padding:9px;font-size:13px}header b{margin-right:auto}input{width:100%}}
+#guide{margin:0 0 18px;font-size:13px}#guide summary{color:var(--orange)}#guide p{margin:8px 0}
+header{position:sticky;top:0;z-index:2}nav{align-self:start}.row>div{min-width:0;overflow-wrap:anywhere}
+.key{white-space:nowrap}.key:focus-visible,button:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+dialog{max-width:94vw;color:#fff}dialog p{overflow-wrap:anywhere}button[hidden]{display:none}
+@media(max-width:760px){nav button{width:auto;flex:none}header svg{display:none}header b{font-size:17px}header{flex-wrap:wrap}main>div{min-width:0}.row{padding:13px}.key{min-width:70px}nav button span{display:none}}
+#alerts button{font-size:13px;padding:7px 12px}
+#changes,#alerts:not(:empty){background:#1d2023;border:1px solid var(--line);padding:12px 16px;margin:0 0 16px;border-radius:10px}
+#alerts:not(:empty){border-color:#cc8158;color:#ffd2b5;scroll-margin-top:110px}
+#alerts p{margin:8px 0}#changes summary{color:#c5e4d4}#changes ol{padding-left:18px;max-height:230px;overflow:auto}
+#changes li{padding:3px 0}#promptText{white-space:pre-line;max-height:45vh;overflow:auto}
+#save:disabled{opacity:.65}main>div{min-width:0}
+ .bar,.row{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,112px);gap:14px}
+.bar span{text-align:center}.row .key{margin:0;width:100%;min-width:0;padding:8px 2px}
+.key.empty{background:transparent;border:1px dashed #60676d;box-shadow:none;color:#abb3ba}
+.key.empty:hover{color:var(--orange);border-color:var(--orange)}
+#clearKey{color:var(--orange)}dialog footer{flex-wrap:wrap}
+@media(max-width:900px){.bar,.row{grid-template-columns:minmax(0,1fr) repeat(2,95px);gap:8px}}
+@media(max-width:520px){.bar,.row{padding:12px 9px;grid-template-columns:minmax(0,1fr) repeat(2,81px);gap:5px}.bar{font-size:10px;letter-spacing:.5px}.row .key{font-size:12px}.row{font-size:14px}dialog footer button{padding:9px}}
+.fovEdit{display:block;margin-top:7px;color:var(--orange);background:transparent;border:0;padding:0;font-size:13px;text-align:left}
+#fovs label{display:block;flex:1;min-width:0;color:#cbd0d5;font-size:14px}
+#fovs input{display:block;width:100%;margin-top:6px}
+#fovs .fields{display:flex;gap:14px}
+#fovError{color:var(--orange);font-size:13px;margin:10px 0 0}
+.sharedPanel{margin:0;color:inherit;font:inherit}
+.sharedPanel summary{background:#25282c;padding:16px 20px;color:var(--orange);font-weight:600}
+.sharedPanel summary:hover{background:#303439}
+.sharedPanel summary small{margin:5px 0 0 17px;font-weight:400}
+#auto details{margin:0 0 14px;border-radius:12px;border:1px solid var(--line);background:#1d2023;overflow:hidden;color:inherit}
+#auto summary{background:#25282c;padding:14px 18px;font-size:15px;font-weight:600}
+#auto summary::marker{color:var(--orange)}
+.setting{display:grid;grid-template-columns:1fr 115px 52px;align-items:center;gap:12px;padding:13px 18px;border-top:1px solid var(--line)}
+.setting label{font-weight:600}.setting small{font-weight:400}.setting code{color:#93bdba;font-size:12px}
+.setting input{width:100%;padding:8px}.setting input[type=checkbox]{accent-color:var(--orange);height:20px;width:20px;justify-self:end}
+.setting button{padding:6px;font-size:12px;background:none}
+.setting :invalid{border-color:#ff886e}
+#auto textarea,#auto pre{width:100%;padding:14px;margin:0;background:#15181b;color:#d5e5e4;border:none;font:13px/1.6 Consolas,monospace;overflow:auto;max-height:440px}
+#auto textarea{resize:vertical;min-height:120px}
+.setting.custom{grid-template-columns:1fr 60px}.custom textarea{grid-column:1/-1}
+#autoError{color:var(--orange);margin-bottom:10px}
+@media(max-width:540px){.setting{grid-template-columns:1fr 58px;padding:12px;gap:6px}.setting label{grid-column:1/-1}.setting input[type=checkbox]{justify-self:start}.setting.custom label{grid-column:auto}}
+#reset{color:var(--orange);border-color:#775039}
+@media(max-width:520px){header b{flex-basis:100%}header button{font-size:12px;padding:8px}header{justify-content:space-between}}
+</style>
+<header><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#ffa26a"/><path stroke="#25180e" stroke-width="4" d="M8 13h24M14 13v15M22 18v10M22 20h9M22 26h6"/></svg><b>TFC <span>QuickConfig</span><small style="font-weight:400;letter-spacing:0">Team Fortress Classic</small></b><span id=count></span><button id=undo>Undo</button><button id=reset title="Load Errorist’s key bindings, class scripts and Autoexec settings">Errorist Default</button><button class=primary id=save>Export config ↓</button></header>
+<main><nav></nav><div><section><h1></h1><input class=push type=search placeholder="Search all actions or keys" aria-label="Search all actions or keys"></section><p id=hint></p>
+<div id="alerts" role="alert"></div>
+<details id="changes" hidden><summary></summary><ol></ol></details>
+<details id="guide"><summary>Full config · 9 classes · 34 files</summary>
+<p>Download a ZIP with shared settings, binds, scripts and all nine classes. This replaces existing key assignments. Back up your tfc folder first. See installation steps below.</p></details><div id="autoError" role="alert"></div><div id="auto" hidden></div><article><div class=bar><span style="text-align:left">Action</span><span>Primary</span><span>Secondary</span></div><div id=list></div></article>
+<details><summary>How to install your config</summary>Export the ZIP and extract it. Back up your existing tfc folder first. Merge the exported tfc folder into your Half-Life folder, replacing matching files. Restart the game. The export includes all original scripts. Changes are saved in this browser when local storage is available. The template resets binds on launch and includes custom movement scripts, class announcements and mouse default sensitivity 1.1. Check server rules for scripts. Use a backup to restore your previous setup.</details>
+</div></main>
+<dialog><h2></h2><p id=promptText></p><select aria-label="Choose a key"></select><footer><button id=clearKey hidden>Clear</button><button id=cancel>Cancel</button><button class="primary push" id=accept>Assign</button></footer></dialog>
+<dialog id="fovs" aria-labelledby="fovTitle"><form id="fovForm">
+<h2 id="fovTitle">Toggle zoom</h2>
+<p>Start at your normal field of view. Press the zoom key to switch between these two values across all classes.</p>
+<div class="fields"><label>Normal FOV<input id="normal" type="number" min="1" max="179" required></label><label>Zoom FOV<input id="zoom" type="number" min="1" max="179" required></label></div>
+<div id="fovError" role="alert"></div>
+<footer><button type="button" id="cancelFov">Cancel</button><button class="primary push">Apply</button></footer></form></dialog>
+<script>
+const [files,rows]=[{"tfc/Autoexec.cfg": "// Edit Configurations/Autoexec.cfg for all settings.\r\nexec Configurations/Autoexec.cfg\r\n", "tfc/Configurations/Autoexec.cfg": "// TFC  /  Config  /  Settings\r\n// Main settings   /   Loads binds, scripts and input resets in order.\r\n\r\n// 01   Load settings  -----------------------------------------\r\n\r\nclear\r\necho Autoexec Loaded\r\nexec Configurations/Binds/Binds.cfg\r\nexec Configurations/Scripts/Scripts.cfg\r\nexec Configurations/Refresh.cfg\r\n\r\n// 02   Class and map configs  ---------------------------------\r\n\r\nsetinfo \"ec\"            \"1\"     // Class configs\r\nsetinfo \"em\"            \"0\"     // Map configs\r\n\r\n// 03   Network graph  -----------------------------------------\r\n\r\nnet_graph               \"0\"\r\nnet_graphpos            \"2\"\r\nnet_scale               \"5\"\r\n\r\n// 04   Network rates  -----------------------------------------\r\n\r\ncl_updaterate           \"102\"\r\ncl_cmdrate              \"999\"\r\nrate                    \"100000\"\r\n\r\n// 05   Tracers  -----------------------------------------------\r\n\r\ntracerred               \"0.00\"\r\ntracergreen             \"10.00\"\r\ntracerblue              \"0.00\"\r\ntraceralpha             \"0.5\"\r\ntracerlength            \"0.1\"\r\ntracerspeed             \"6000\"\r\ntraceroffset            \"30.0\"\r\n\r\n// 06   View and frame rate  -----------------------------------\r\n\r\ndefault_fov             \"110\"\r\nfps_max                 \"239.5\"\r\nfps_override            \"1\"\r\ngl_vsync                \"1\"\r\n\r\n// 07   Connection  --------------------------------------------\r\n\r\ncl_resend               \"6\"\r\npushlatency             \"0\"\r\n\r\n// 08   Mouse and movement  ------------------------------------\r\n\r\nsensitivity             \"1.1\"\r\ncl_bob                  \"0\"\r\n\r\n// 09   Client options  ----------------------------------------\r\n\r\ndeveloper               \"0\"\r\nex_interp               \"0.1\"\r\nmp_decals               \"5\"\r\ntfc_newmodels           \"1\"\r\n_snd_mixahead           \"0.25\"\r\n\r\n// 10   HUD  ---------------------------------------------------\r\n\r\nhud_draw                \"1\"\r\nhud_centerid            \"0\"\r\nhud_fastswitch          \"1\"\r\n\r\n// 11   Audio  -------------------------------------------------\r\n\r\ns_rolloff               \"1.0\"\r\ns_doppler               \"0.0\"\r\ns_distance              \"60\"\r\ns_min_distance          \"8.0\"\r\ns_dsp_3d                \"0\"\r\nhisound                 \"1\"\r\ns_a3d                   \"0\"\r\ns_eax                   \"0\"\r\n", "tfc/Configurations/Binds/Binds.cfg": "// TFC  /  Config  /  Key bindings\r\n// Shared keys   /   Class files can override these assignments.\r\n\r\n// 01   Initialize  --------------------------------------------\r\n\r\necho Binds Loaded\r\nunbindall\r\n\r\n// 02   Movement and reload  -----------------------------------\r\n\r\nbind    \"w\"             \"+w_move_reload\"\r\nbind    \"a\"             \"+a_move_reload\"\r\nbind    \"s\"             \"+s_move_reload\"\r\nbind    \"d\"             \"+d_move_reload\"\r\n\r\n// 03   Fire and grenades  -------------------------------------\r\n\r\nbind    \"Mouse1\"        \"+Fire\"\r\nbind    \"MOUSE5\"        \"+grenade1\"\r\nbind    \"MOUSE4\"        \"+grenade2\"\r\n\r\n// 04   Bunny hopping  -----------------------------------------\r\n\r\nbind    \"Space\"         \"+hop\"\r\nbind    \"MWHEELDOWN\"    \"+hop\"\r\n\r\n// 05   Controls and information  ------------------------------\r\n\r\nbind    \"Escape\"        \"cancelselect\"\r\nbind    \"Capslock\"      \"netgraphtoggle\"\r\nbind    \"End\"           \"information\"\r\nbind    \"i\"             \"flaginfo\"\r\nbind    \"Shift\"         \"+speed\"\r\nbind    \"k\"             \"killsound\"\r\nbind    \"Ctrl\"          \"+duck\"\r\nbind    \"Tab\"           \"+scores\"\r\n\r\n// 06   Console  -----------------------------------------------\r\n\r\nbind    \"`\"             \"toggleconsole\"\r\nbind    \"~\"             \"toggleconsole\"\r\n\r\n// 07   Chat  --------------------------------------------------\r\n\r\nbind    \"p\"             \"+@\"\r\nbind    \"o\"             \"say gg %i\"\r\nbind    \"u\"             \"messagemode2\"\r\nbind    \"y\"             \"messagemode\"\r\n\r\n// 08   Weapon slots  ------------------------------------------\r\n\r\nbind    \"1\"             \"1\"\r\nbind    \"2\"             \"2\"\r\nbind    \"3\"             \"3\"\r\nbind    \"4\"             \"4\"\r\nbind    \"5\"             \"5\"\r\nbind    \"6\"             \"6\"\r\nbind    \"7\"             \"7\"\r\nbind    \"8\"             \"8\"\r\nbind    \"9\"             \"9\"\r\nbind    \"0\"             \"0\"\r\n\r\n// 09   Weapons and interaction  -------------------------------\r\n\r\nbind    \"q\"             \"lastinv\"\r\nbind    \"x\"             \"discard\"\r\nbind    \"z\"             \"saveme\"\r\nbind    \"e\"             \"+e\"\r\nbind    \"r\"             \"+reload\"\r\n\r\n// 10   Spray and menus  ---------------------------------------\r\n\r\nbind    \"t\"             \"impulse 201\"\r\nbind    \"v\"             \"+commandmenu\"\r\nbind    \"n\"             \"changeclass\"\r\nbind    \"m\"             \"changeteam\"\r\n\r\n// 11   Flag and zoom  -----------------------------------------\r\n\r\nbind    \"MWHEELUP\"      \"tossflag\"\r\nbind    \"f\"             \"zv\"\r\n", "tfc/Configurations/Classes/Demoman.cfg": "// TFC  /  Classes  /  Demoman\r\n\r\n// 01   Load class  --------------------------------------------\r\n\r\nexec Autoexec.cfg\r\nclear\r\necho Demoman Configurations Loaded\r\nsay_team \"Demoman [%h|%a]\r\nsay4\r\ncrosshair 1\r\n\r\n// 02   Starting weapons  --------------------------------------\r\n\r\nGrenadeLauncher\r\nPipeLauncher\r\n\r\n// 03   Class bindings  ----------------------------------------\r\n\r\nbind    \"F12\"           \"exec Configurations/Classes/Demoman.cfg\"\r\nbind    \"\\\"             \"exec Configurations/Classes/Teamspeak/Demomanteamspeak.cfg\"\r\nbind    \"C\"             \"class_special\"\r\n\r\n// 04   Detpacks  /  5, 20 and 50 seconds  ---------------------\r\n\r\nbind    \"MOUSE3\"        \"+det5\"\r\nbind    \"x\"             \"+det20\"\r\nbind    \"h\"             \"+det50\"\r\n\r\n// 05   Class actions  -----------------------------------------\r\n\r\nalias   class_special   \"pipedown\"\r\nalias   class_special2  \"special\"\r\nalias   class_special3  \"\"\r\nalias   information     \"say_team [Demoman] Same Team Buddy. [%h|%a]\"\r\n\r\n// 06   Pipe detonation  ---------------------------------------\r\n\r\nbind    \"MOUSE2\"        \"lastinv; detpipe; slot5\"\r\n\r\n// 07   Pipe down  ---------------------------------------------\r\n\r\nalias   pipedown        \"cl_pitchspeed 9999;cl_pitchdown 108.5;+lookdown; wait; +attack; wait; -attack; -lookdown; cl_pitchdown 89; force_centerview; cl_pitchspeed 150\"\r\n\r\n// 08   Automatic pipe trap  -----------------------------------\r\n\r\nalias   +pipe_trap      \"cl_pitchdown 101; cl_pitchspeed 9999; +lookdown; cl_yawspeed 100; wait; wait; wait; +right; +attack\"\r\nalias   -pipe_trap      \"cl_pitchdown 89; cl_pitchspeed 225; cl_yawspeed 210; -attack; -lookdown; -right; force_centerview\"\r\nbind    g               +pipe_trap\r\n", "tfc/Configurations/Classes/Engineer.cfg": "// TFC  /  Classes  /  Engineer\r\n\r\n// 01   Load class  --------------------------------------------\r\n\r\nexec Autoexec.cfg\r\nclear\r\necho Engineer Configurations Loaded\r\nsay_team \"Engineer [%h|%a]\r\nsay9\r\ncrosshair 1\r\n\r\n// 02   Starting weapons  --------------------------------------\r\n\r\nWrench\r\nSuperShotGun\r\n\r\n// 03   Class bindings  ----------------------------------------\r\n\r\nbind    \"F12\"           \"exec Configurations/Classes/Engineer.cfg\"\r\nbind    \"\\\"             \"exec Configurations/Classes/Teamspeak/Engineerteamspeak.cfg\"\r\nbind    \"C\"             \"class_special\"\r\nbind    \"H\"             \"class_special3\"\r\nbind    \"e\"             \"+use\"\r\n\r\n// 04   Class actions  -----------------------------------------\r\n\r\nalias   class_special   \"detdispenser\"\r\nalias   class_special2  \"+commandmenu\"\r\nalias   class_special3  \"zoom\"\r\nalias   information     \"say_team [Engineer] Same Team Buddy. [%h|%a]\"\r\n\r\n// 05   Dispenser  ---------------------------------------------\r\n\r\nalias   \"+dispenser\"    \"dismantle 1; detdispenser;build 1\"\r\nalias   \"-dispenser\"    \"build 7\"\r\nbind    \"mouse2\"        \"+dispenser\"\r\n\r\n// 06   Teleporter entrance  -----------------------------------\r\n\r\nalias   \"+telent\"       \"dismantle 4; detentryteleporter;build 4\"\r\nalias   \"-telent\"       \"build 7\"\r\nbind    \"k\"             \"+telent\"\r\n\r\n// 07   Teleporter exit  ---------------------------------------\r\n\r\nalias   \"+telexit\"      \"dismantle 5; detexitteleporter;build 5\"\r\nalias   \"-telexit\"      \"build 7\"\r\nbind    \"l\"             \"+telexit\"\r\n\r\n// 08   Sentry gun  --------------------------------------------\r\n\r\nalias   \"+sentry\"       \"dismantle 2; detsentry;build 2\"\r\nalias   \"-sentry\"       \"build 7\"\r\nbind    \"j\"             \"+sentry\"\r\n", "tfc/Configurations/Classes/Heavy.cfg": "// TFC  /  Classes  /  Heavy\r\n\r\n// 01   Load class  --------------------------------------------\r\n\r\nexec Autoexec.cfg\r\nclear\r\necho Heavy Configurations Loaded\r\nsay_team \"Heavy [%h|%a]\r\nsay6\r\ncrosshair 1\r\n\r\n// 02   Starting weapons  --------------------------------------\r\n\r\nSuperShotGun\r\nAutoCannon\r\n\r\n// 03   Class bindings  ----------------------------------------\r\n\r\nbind    \"F12\"           \"exec Configurations/Classes/Heavy.cfg\"\r\nbind    \"\\\"             \"exec Configurations/Classes/Teamspeak/Heavyteamspeak.cfg\"\r\nbind    \"MOUSE2\"        \"class_special2\"\r\n\r\n// 04   Class actions  -----------------------------------------\r\n\r\nalias   class_special   \"\"\r\nalias   class_special2  \"fpstoggle\"\r\nalias   class_special3  \"\"\r\nalias   information     \"say_team [Heavy] Same Team Buddy. [%h|%a]\"\r\n\r\n// 05   Frame rate toggle  -------------------------------------\r\n\r\nalias   fpstoggle       \"fps200\"\r\nalias   fps200          \"fps_max 200; speak activated; alias fpstoggle fps239.5\"\r\nalias   fps239.5        \"fps_max 239.5; speak deactivated; alias fpstoggle fps200\"\r\n", "tfc/Configurations/Classes/Medic.cfg": "// TFC  /  Classes  /  Medic\r\n\r\n// 01   Load class  --------------------------------------------\r\n\r\nexec Autoexec.cfg\r\nclear\r\necho Medic Configurations Loaded\r\nsay_team \"Medic [%h|%a]\r\nsay5\r\ncrosshair 1\r\n\r\n// 02   Starting weapons  --------------------------------------\r\n\r\nMedkit\r\nSuperShotGun\r\n\r\n// 03   Class bindings  ----------------------------------------\r\n\r\nbind    \"F12\"           \"exec Configurations/Classes/Medic.cfg\"\r\nbind    \"\\\"             \"exec Configurations/Classes/Teamspeak/Medicteamspeak.cfg\"\r\nbind    \"MOUSE2\"        \"+attack2\"\r\nbind    \"c\"             \"tossflag\"\r\n\r\n// 04   Class actions  -----------------------------------------\r\n\r\nalias   class_special   \"flaginfo\"\r\nalias   class_special2  \"\"\r\nalias   class_special3  \"\"\r\nalias   information     \"say_team [Medic] Same Team Buddy. [%h|%a]\"\r\n", "tfc/Configurations/Classes/Pyro.cfg": "// TFC  /  Classes  /  Pyro\r\n\r\n// 01   Load class  --------------------------------------------\r\n\r\nexec Autoexec.cfg\r\nclear\r\necho Pyro Configurations Loaded\r\nsay_team \"Pyro [%h|%a]\r\nsay7\r\ncrosshair 1\r\n\r\n// 02   Starting weapons  --------------------------------------\r\n\r\nFlameRocket\r\nFlamethrower\r\n\r\n// 03   Class bindings  ----------------------------------------\r\n\r\nbind    \"F12\"           \"exec Configurations/Classes/Pyro.cfg\"\r\nbind    \"\\\"             \"exec Configurations/Classes/Teamspeak/Pyroteamspeak.cfg\"\r\n\r\n// 04   Class actions  -----------------------------------------\r\n\r\nalias   class_special   \"\"\r\nalias   class_special2  \"zoom\"\r\nalias   class_special3  \"\"\r\nalias   information     \"say_team [Pyro] Same Team Buddy. [%h|%a]\"\r\n\r\n// 05   Flamethrower  ------------------------------------------\r\n\r\nalias   +flameon        \"tf_weapon_flamethrower; +attack\"\r\nalias   -flameon        \"-attack; lastinv\"\r\nbind    mouse2          +flameon\r\n", "tfc/Configurations/Classes/Scout.cfg": "// TFC  /  Classes  /  Scout\r\n\r\n// 01   Load class  --------------------------------------------\r\n\r\nexec Autoexec.cfg\r\nclear\r\necho Scout Configurations Loaded\r\nsay_team \"Scout [%h|%a]\r\nsay1\r\ncrosshair 1\r\n\r\n// 02   Starting weapons  --------------------------------------\r\n\r\nNailGun\r\nShotGun\r\n\r\n// 03   Class bindings  ----------------------------------------\r\n\r\nbind    \"F12\"           \"exec Configurations/Classes/Scout.cfg\"\r\nbind    \"\\\"             \"exec Configurations/Classes/Teamspeak/Scoutteamspeak.cfg\"\r\nbind    \"C\"             \"class_special\"\r\nbind    \"MOUSE2\"        \"class_special2\"\r\n\r\n// 04   Class actions  -----------------------------------------\r\n\r\nalias   class_special   \"flaginfo\"\r\nalias   class_special2  \"tossflag\"\r\nalias   class_special3  \"\"\r\nalias   information     \"say_team [Scout] Same Team Buddy. [%h|%a]\"\r\n", "tfc/Configurations/Classes/Sniper.cfg": "// TFC  /  Classes  /  Sniper\r\n\r\n// 01   Load class  --------------------------------------------\r\n\r\nexec Autoexec.cfg\r\nclear\r\necho Sniper Configurations Loaded\r\nsay_team \"Sniper [%h|%a]\r\nsay2\r\ncrosshair 1\r\n\r\n// 02   Starting weapons  --------------------------------------\r\n\r\nAutoRifle\r\nSniperRifle\r\n\r\n// 03   Class bindings  ----------------------------------------\r\n\r\nbind    \"F12\"           \"exec Configurations/Classes/Sniper.cfg\"\r\nbind    \"\\\"             \"exec Configurations/Classes/Teamspeak/Sniperteamspeak.cfg\"\r\nbind    \"C\"             \"class_special\"\r\nbind    \"MOUSE2\"        \"+attack2\"\r\n\r\n// 04   Class actions  -----------------------------------------\r\n\r\nalias   class_special   \"chargetoggle\"\r\nalias   class_special2  \"sniperzoom\"\r\nalias   class_special3  \"\"\r\nalias   information     \"say_team [Sniper] Same Team Buddy. [%h|%a]\"\r\n\r\n// 05   Rifle charge  ------------------------------------------\r\n\r\nalias   chargetoggle    \"charge1\"\r\nalias   charge1         \"activated; wait; alias chargetoggle charge0\"\r\nalias   charge0         \"deactivated; wait; alias chargetoggle charge1\"\r\nalias   loads           \"+attack; timer; bind MOUSE1 shoot\"\r\nalias   shoot           \"-attack; bind MOUSE1 loads\"\r\nalias   activated       \"bind MOUSE1 loads; speak activated\"\r\nalias   deactivated     \"bind MOUSE1 +attack; speak deactivated\"\r\nalias   timer           \"speak seven.six.five.four.three.two.one\"\r\n\r\n// 06   Sniper crosshair  --------------------------------------\r\n\r\nalias   sniperzoomin    \"zoom1; crosshair 1; alias sniperzoom sniperzoomout\"\r\nalias   sniperzoomout   \"zoom0; crosshair 0; alias sniperzoom sniperzoomin\"\r\nalias   sniperzoom      \"sniperzoomin\"\r\n", "tfc/Configurations/Classes/Soldier.cfg": "// TFC  /  Classes  /  Soldier\r\n\r\n// 01   Load class  --------------------------------------------\r\n\r\nexec Autoexec.cfg\r\nclear\r\necho Soldier Configurations Loaded\r\nsay_team \"Soldier [%h|%a]\r\nsay3\r\ncrosshair 1\r\n\r\n// 02   Starting weapons  --------------------------------------\r\n\r\nSuperShotGun\r\nRocketLauncher\r\n\r\n// 03   Class bindings  ----------------------------------------\r\n\r\nbind    \"F12\"           \"exec Configurations/Classes/Soldier.cfg\"\r\nbind    \"\\\"             \"exec Configurations/Classes/Teamspeak/Soldierteamspeak.cfg\"\r\n\r\n// 04   Class actions  -----------------------------------------\r\n\r\nalias   class_special   \"\"\r\nalias   class_special2  \"zoom\"\r\nalias   class_special3  \"\"\r\nalias   information     \"say_team [Soldier] Same Team Buddy. [%h|%a]\"\r\n\r\n// 05   Arc rocket jump  ---------------------------------------\r\n\r\nbind    c               \"+rktdkjmp\"\r\nalias   ld              \"cl_pitchspeed 9999;+lookdown;wait;wait\"\r\nalias   unld            \"-lookdown;cl_pitchup 1;+lookup;wait;wait;-lookup;cl_pitchup 89;wait;wait;cl_pitchspeed 225\"\r\nalias   +rktdkjmp       \"ld;+jump;+attack;wait;wait;-attack;-jump;unld;+duck\"\r\nalias   -rktdkjmp       \"-duck\"\r\n\r\n// 06   Vertical rocket jump  ----------------------------------\r\n\r\nbind    g               \"+HighRocketJump\"\r\nalias   +HighRocketJump \"cl_pitchspeed 10000; cl_pitchdown 75; +lookdown; wait;wait; +jump; +attack;+duck; wait;wait; -attack; -jump; -lookdown; cl_pitchspeed 225; cl_pitchdown 89; force_centerview\"\r\nalias   -HighRocketJump \"-duck\"\r\n\r\n// 07   Skip rocket jump  --------------------------------------\r\n\r\nbind    mouse3          \"+skip\"\r\nalias   dwn             \"cl_pitchspeed 9999;cl_pitchdown 138;+lookdown;wait;wait\"\r\nalias   +skip           \"dwn;+jump;+attack;+duck;wait;-lookdown;force_centerview;wait;-attack;wait;-jump\"\r\nalias   -skip           \"-duck;cl_pitchspeed 225;cl_pitchdown 89\"\r\n\r\n// 08   Quick super shotgun  -----------------------------------\r\n\r\nalias   +qfire          \"wait; use tf_weapon_supershotgun; wait; wait; wait; wait; +attack\"\r\nalias   -qfire          \"-attack; lastinv\"\r\nbind    \"mouse2\"        \"+qfire\"\r\n", "tfc/Configurations/Classes/Spy.cfg": "// TFC  /  Classes  /  Spy\r\n\r\n// 01   Load class  --------------------------------------------\r\n\r\nexec Autoexec.cfg\r\nclear\r\necho Spy Configurations Loaded\r\nsay_team \"Spy [%h|%a]\r\nsay8\r\ncrosshair 1\r\n\r\n// 02   Starting weapons  --------------------------------------\r\n\r\nSuperShotGun\r\nKnife\r\n\r\n// 03   Class bindings  ----------------------------------------\r\n\r\nbind    \"F12\"           \"exec Configurations/Classes/Spy.cfg\"\r\nbind    \"\\\"             \"exec Configurations/Classes/Teamspeak/Spyteamspeak.cfg\"\r\nbind    \"C\"             \"class_special\"\r\nbind    \"MOUSE2\"        \"class_special2\"\r\n\r\n// 04   Attack and restore disguise  ---------------------------\r\n\r\n// Toastie spy script\r\nbind    \"MOUSE1\"        \"+spyattack\"\r\nalias   +spyattack      \"+attack; wait; -reload; tf_sl3\"\r\nalias   -spyattack      \"-attack; wait; +reload; wait; last_disguise\"\r\n\r\n// 05   Disguise controls  -------------------------------------\r\n\r\n// Hold Page Up or Page Down and press 1-9 to select a class.\r\nbind    \"pgup\"          \"+enemy_disguise\"\r\nbind    \"pgdn\"          \"+friendly_disguise\"\r\n\r\n// 06   Enemy disguises  ---------------------------------------\r\n\r\nalias   e1              \"disguise_enemy 1; alias last_disguise e1\"\r\nalias   e2              \"disguise_enemy 2; alias last_disguise e2\"\r\nalias   e3              \"disguise_enemy 3; alias last_disguise e3\"\r\nalias   e4              \"disguise_enemy 4; alias last_disguise e4\"\r\nalias   e5              \"disguise_enemy 5; alias last_disguise e5\"\r\nalias   e6              \"disguise_enemy 6; alias last_disguise e6\"\r\nalias   e7              \"disguise_enemy 7; alias last_disguise e7\"\r\nalias   e8              \"disguise_enemy 8; alias last_disguise e8\"\r\nalias   e9              \"disguise_enemy 9; alias last_disguise e9\"\r\n\r\n// 07   Friendly disguises  ------------------------------------\r\n\r\nalias   f1              \"disguise_friendly 1; alias last_disguise f1\"\r\nalias   f2              \"disguise_friendly 2; alias last_disguise f2\"\r\nalias   f3              \"disguise_friendly 3; alias last_disguise f3\"\r\nalias   f4              \"disguise_friendly 4; alias last_disguise f4\"\r\nalias   f5              \"disguise_friendly 5; alias last_disguise f5\"\r\nalias   f6              \"disguise_friendly 6; alias last_disguise f6\"\r\nalias   f7              \"disguise_friendly 7; alias last_disguise f7\"\r\nalias   f8              \"disguise_friendly 8; alias last_disguise f8\"\r\nalias   f9              \"disguise_friendly 9; alias last_disguise f9\"\r\n\r\n// 08   Temporary number bindings  -----------------------------\r\n\r\nalias   restore_nums    \"bind 1 1; bind 2 2; bind 3 3; bind 4 4; bind 5 5; bind 6 6; bind 7 7; bind 8 8; bind 9 9\"\r\nalias   +enemy_disguise \"spk enemy; bind 1 e1; bind 2 e2; bind 3 e3; bind 4 e4; bind 5 e5; bind 6 e6; bind 7 e7; bind 8 e8; bind 9 e9\"\r\nalias   -enemy_disguise \"restore_nums\"\r\nalias   +friendly_disguise \"spk team; bind 1 f1; bind 2 f2; bind 3 f3; bind 4 f4; bind 5 f5; bind 6 f6; bind 7 f7; bind 8 f8; bind 9 f9\"\r\nalias   -friendly_disguise \"restore_nums\"\r\n\r\n// 09   Class actions  -----------------------------------------\r\n\r\nalias   class_special   \"discard;sfeign\"\r\nalias   class_special2  \"zoom\"\r\nalias   class_special3  \"\"\r\nalias   information     \"say_team [Spy] Same Team Buddy. [%h|%a]\"\r\n", "tfc/Configurations/Classes/Teamspeak/Demomanteamspeak.cfg": "messagemode \"say_team Demoman [%h|%a]\"", "tfc/Configurations/Classes/Teamspeak/Engineerteamspeak.cfg": "messagemode \"say_team Engineer [%h|%a]\"", "tfc/Configurations/Classes/Teamspeak/Heavyteamspeak.cfg": "messagemode \"say_team Heavy [%h|%a]\"", "tfc/Configurations/Classes/Teamspeak/Medicteamspeak.cfg": "messagemode \"say_team Medic [%h|%a]\"", "tfc/Configurations/Classes/Teamspeak/Pyroteamspeak.cfg": "messagemode \"say_team Pyro [%h|%a]\"", "tfc/Configurations/Classes/Teamspeak/Scoutteamspeak.cfg": "messagemode \"say_team Scout [%h|%a]\"", "tfc/Configurations/Classes/Teamspeak/Sniperteamspeak.cfg": "messagemode \"say_team Sniper [%h|%a]\"", "tfc/Configurations/Classes/Teamspeak/Soldierteamspeak.cfg": "messagemode \"say_team Soldier [%h|%a]\"", "tfc/Configurations/Classes/Teamspeak/Spyteamspeak.cfg": "messagemode \"say_team Spy [%h|%a]\"", "tfc/Configurations/Comms/Comms.cfg": "// TFC  /  Config  /  Communication\r\n\r\n// 01   Team calls  --------------------------------------------\r\n\r\n// %i = targeted player, %h = health, %a = armor\r\nbind    \"F1\"            \"say_team Incoming Enemy [Main]\"\r\nbind    \"F2\"            \"say_team Incoming Enemy [Secondary]\"\r\nbind    \"F3\"            \"say_team Multiple Enemies Incoming\"\r\nbind    \"F4\"            \"say_team Enemy in Basement\"\r\nbind    \"F5\"            \"say_team Flag in Danger\"\r\nbind    \"F6\"            \"say_team Enemy SG Down\"\r\nbind    \"F7\"            \"say_team Taking [Main]\"\r\nbind    \"F8\"            \"say_team Taking [Secondary]\"\r\nbind    \"F9\"            \"say_team Capping Soon\"\r\nbind    \"F10\"           \"say_team Need help on Offense\"\r\nbind    \"F11\"           \"say rq\"\r\n\r\n// 02   Responses and coverage  --------------------------------\r\n\r\nbind    \"UPARROW\"       \"say_team Acknowledged\"\r\nbind    \"DOWNARROW\"     \"say_team Negative\"\r\nbind    \"LEFTARROW\"     \"say_team Covering Spiral\"\r\nbind    \"RIGHTARROW\"    \"say_team Covering Elevator\"\r\n\r\n// 03   Quick replies  -----------------------------------------\r\n\r\nbind    \"BACKSPACE\"     \"say_team Good job\"\r\nbind    \"'\"             \"say_team Roger that\"\r\n\r\n// 04   Spy reports  /  Numpad  --------------------------------\r\n\r\nbind    \"KP_END\"        \"say_team Spotted a spy disguised as scout\"\r\nbind    \"KP_DOWNARROW\"  \"say_team Spotted a spy disguised as sniper\"\r\nbind    \"KP_PGDN\"       \"say_team Spotted a spy disguised as soldier\"\r\nbind    \"KP_LEFTARROW\"  \"say_team Spotted a spy disguised as demoman\"\r\nbind    \"KP_5\"          \"say_team Spotted a spy disguised as medic\"\r\nbind    \"KP_RIGHTARROW\" \"say_team Spotted a spy disguised as hwguy\"\r\nbind    \"KP_HOME\"       \"say_team Spotted a spy disguised as pyro\"\r\nbind    \"KP_UPARROW\"    \"say_team Spotted a spy disguised as friendly spy\"\r\nbind    \"KP_PGUP\"       \"say_team Spotted a spy disguised as engineer\"\r\nbind    \"KP_INS\"        \"say_team Spotted a spy without disguise\"\r\n", "tfc/Configurations/Refresh.cfg": "// TFC  /  Config  /  Input reset\r\n// Clears held inputs when the configuration reloads.\r\n\r\n// 01   Initialize  --------------------------------------------\r\n\r\necho Refreshed\r\n\r\n// 02   Release attacks and movement  --------------------------\r\n\r\n-attack\r\n-attack2\r\n-back\r\n\r\n// 03   Camera  ------------------------------------------------\r\n\r\n-camdistance\r\n-camin\r\n-cammousemove\r\n-camout\r\n-campitchdown\r\n-campitchup\r\n-camyawleft\r\n-camyawright\r\n\r\n// 04   Detpacks and grenades  ---------------------------------\r\n\r\n-det5\r\n-det20\r\n-det50\r\n-duck\r\n-forward\r\n-gren1\r\n-gren2\r\n-grenade1\r\n-grenade2\r\n\r\n// 05   Movement and controls  ---------------------------------\r\n\r\n-jump\r\n-left\r\n-lookdown\r\n-lookup\r\n-movedown\r\n-moveleft\r\n-moveright\r\n-moveup\r\n-reload\r\n-right\r\n-showscores\r\n-speed\r\n-strafe\r\n-use\r\n\r\n// 06   Audio  -------------------------------------------------\r\n\r\nstopsound\r\n", "tfc/Configurations/Scripts/Scripts.cfg": "// TFC  /  Config  /  Shared scripts\r\n// Shared actions   /   Edit the keys in Binds/Binds.cfg.\r\n\r\n// 01   Initialize  --------------------------------------------\r\n\r\necho Scripts Loaded\r\nexec Configurations/Scripts/Weapons/Weapons.cfg\r\nexec Configurations/Comms/Comms.cfg\r\n\r\n// 02   Use, discard and reload  -------------------------------\r\n\r\nalias   +e              \"+use; discard; +reload\"\r\nalias   -e              \"-use; -reload\"\r\n\r\n// 03   Flag toss  ---------------------------------------------\r\n\r\nalias   tossflag        \"say_team Flag Thrown [%h|%a]; tossy\"\r\nalias   toss            \"dropitems; wait; dropitems; wait\"\r\nalias   tossy           \"toss; toss; toss; toss; toss; toss; toss; toss; toss; toss\"\r\n\r\n// 04   Scoreboard  --------------------------------------------\r\n\r\nalias   +scores         \"+showscores; timeleft; flaginfo\"\r\nalias   -scores         \"-showscores\"\r\n\r\n// 05   Bunny hopping  -----------------------------------------\r\n\r\nalias   hop             \"+jump; wait; -jump; wait\"\r\nalias   +hop            \"hop; hop; hop; hop; +jump;\"\r\nalias   -hop            \"-jump;\"\r\n\r\n// 06   Spy reports  /  Alt + 0-9  -----------------------------\r\n\r\nalias   spy1            \"say_team Enemy Spy Disguised as a [Scout]; bind 1 1\"\r\nalias   spy2            \"say_team Enemy Spy Disguised as a [Sniper]; bind 2 2\"\r\nalias   spy3            \"say_team Enemy Spy Disguised as a [Soldier]; bind 3 3\"\r\nalias   spy4            \"say_team Enemy Spy Disguised as a [Demoman]; bind 4 4\"\r\nalias   spy5            \"say_team Enemy Spy Disguised as a [Medic]; bind 5 5\"\r\nalias   spy6            \"say_team Enemy Spy Disguised as a [Heavy]; bind 6 6\"\r\nalias   spy7            \"say_team Enemy Spy Disguised as a [Pyro]; bind 7 7\"\r\nalias   spy8            \"say_team Enemy Spy Disguised as a [Spy]; bind 8 8\"\r\nalias   spy9            \"say_team Enemy Spy Disguised as a [Engineer]; bind 9 9\"\r\nalias   spy0            \"say_team Enemy Spy Disguised as [None]; bind 0 0\"\r\nalias   +alt_spy        \"bind 1 spy1; bind 2 spy2; bind 3 spy3; bind 4 spy4; bind 5 spy5; bind 6 spy6; bind 7 spy7; bind 8 spy8; bind 9 spy9; bind 0 spy0\"\r\nalias   -alt_spy        \"bind 1 1; bind 2 2; bind 3 3; bind 4 4; bind 5 5; bind 6 6; bind 7 7; bind 8 8; bind 9 9; bind 0 0\"\r\nbind    \"ALT\"           \"+alt_spy\"\r\n\r\n// 07   Grenades  ----------------------------------------------\r\n\r\nalias   +grenade1       \"+gren1\"\r\nalias   -grenade1       \"throwgren\"\r\nalias   +grenade2       \"+gren2\"\r\nalias   -grenade2       \"throwgren\"\r\n\r\n// 08   Health and armor  --------------------------------------\r\n\r\nalias   +@              \"say [%h|%a]\"\r\n\r\n// 09   Network graph  -----------------------------------------\r\n\r\nalias   netgraph1       \"net_graph 3; wait; alias netgraphtoggle netgraph0\"\r\nalias   netgraph0       \"net_graph 0; wait; alias netgraphtoggle netgraph1\"\r\nalias   netgraphtoggle  \"netgraph1\"\r\n\r\n// 10   Class audio cues  --------------------------------------\r\n\r\nalias   say1            \"speak fast\"\r\nalias   say2            \"speak guard\"\r\nalias   say3            \"speak soldier\"\r\nalias   say4            \"speak atomic\"\r\nalias   say5            \"speak medical\"\r\nalias   say6            \"speak tank\"\r\nalias   say7            \"speak fire\"\r\nalias   say8            \"speak threat\"\r\nalias   say9            \"speak engine\"\r\n\r\n// 11   Movement and reload  -----------------------------------\r\n\r\nalias   +w_move_reload  \"+forward; +reload\"\r\nalias   -w_move_reload  \"-forward; -reload\"\r\nalias   +s_move_reload  \"+back; +reload\"\r\nalias   -s_move_reload  \"-back; -reload\"\r\nalias   +a_move_reload  \"+moveleft; +reload\"\r\nalias   -a_move_reload  \"-moveleft; -reload\"\r\nalias   +d_move_reload  \"+moveright; +reload\"\r\nalias   -d_move_reload  \"-moveright; -reload\"\r\n\r\n// 12   Weapon display and fire  -------------------------------\r\n\r\nalias   on              \"r_drawviewmodel 1\"\r\nalias   off             \"r_drawviewmodel 0\"\r\nalias   killsound       \"stopsound; off\"\r\nalias   +Fire           \"+attack; on\"\r\nalias   -Fire           \"-attack\"\r\n\r\n// 13   Weapon slots  ------------------------------------------\r\n\r\nalias   1               \"slot1; on\"\r\nalias   2               \"slot2; on\"\r\nalias   3               \"slot3; on\"\r\nalias   4               \"slot4; on\"\r\nalias   5               \"slot5; on\"\r\nalias   6               \"slot6; on\"\r\nalias   7               \"slot7; on\"\r\nalias   8               \"slot8; on\"\r\nalias   9               \"slot9; on\"\r\nalias   0               \"slot0; on\"\r\n\r\n// 14   Zoom toggle  -------------------------------------------\r\n\r\nAlias   z1              \"alias zv z2; fov 45\"\r\nalias   z2              \"alias zv z1; fov 110\"\r\nalias   zv              z1\r\n", "tfc/Configurations/Scripts/Weapons/Weapons.cfg": "// TFC  /  Config  /  Weapon shortcuts\r\n// Weapon shortcuts used by the class files.\r\n\r\n// 01   Initialize  --------------------------------------------\r\n\r\necho  Weapons Loaded\r\n\r\n// 02   Weapon selection  --------------------------------------\r\n\r\nalias   AutoCannon      \"tf_weapon_ac\"\r\nalias   AutoRifle       \"tf_weapon_autorifle\"\r\nalias   Crobar          \"tf_weapon_axe\"\r\nalias   FlameRocket     \"tf_weapon_ic\"\r\nalias   Flamethrower    \"tf_weapon_flamethrower\"\r\nalias   GrenadeLauncher \"tf_weapon_gl\"\r\nalias   Knife           \"tf_weapon_knife\"\r\nalias   Medkit          \"tf_weapon_medkit\"\r\nalias   NailGun         \"tf_weapon_ng\"\r\nalias   PipeLauncher    \"tf_weapon_pl\"\r\nalias   RailGun         \"tf_weapon_railgun\"\r\nalias   RocketLauncher  \"tf_weapon_rpg\"\r\nalias   ShotGun         \"tf_weapon_shotgun\"\r\nalias   SniperRifle     \"tf_weapon_sniperrifle\"\r\nalias   SuperNailGun    \"tf_weapon_superng\"\r\nalias   SuperShotGun    \"tf_weapon_supershotgun\"\r\nalias   Tranquilizer    \"tf_weapon_tranq\"\r\nalias   Wrench          \"tf_weapon_spanner\"\r\n", "tfc/Demoman.cfg": "exec Configurations/Classes/Demoman.cfg\r\n", "tfc/Engineer.cfg": "exec Configurations/Classes/Engineer.cfg\r\n", "tfc/hwguy.cfg": "exec Configurations/Classes/Heavy.cfg\r\n", "tfc/Medic.cfg": "exec Configurations/Classes/Medic.cfg\r\n", "tfc/Pyro.cfg": "exec Configurations/Classes/Pyro.cfg\r\n", "tfc/Scout.cfg": "exec Configurations/Classes/Scout.cfg\r\n", "tfc/Sniper.cfg": "exec Configurations/Classes/Sniper.cfg\r\n", "tfc/Soldier.cfg": "exec Configurations/Classes/Soldier.cfg\r\n", "tfc/Spy.cfg": "exec Configurations/Classes/Spy.cfg\r\n"}, [{"scope": "", "key": "W", "refs": [["tfc/Configurations/Binds/Binds.cfg", 281, 1]], "commands": ["+w_move_reload"], "group": "Movement", "label": "Move forward"}, {"scope": "", "key": "A", "refs": [["tfc/Configurations/Binds/Binds.cfg", 323, 1]], "commands": ["+a_move_reload"], "group": "Movement", "label": "Strafe left"}, {"scope": "", "key": "S", "refs": [["tfc/Configurations/Binds/Binds.cfg", 365, 1]], "commands": ["+s_move_reload"], "group": "Movement", "label": "Move backward"}, {"scope": "", "key": "D", "refs": [["tfc/Configurations/Binds/Binds.cfg", 407, 1]], "commands": ["+d_move_reload"], "group": "Movement", "label": "Strafe right"}, {"scope": "", "key": "MOUSE1", "refs": [["tfc/Configurations/Binds/Binds.cfg", 519, 6], ["tfc/Configurations/Classes/Sniper.cfg", 1140, 6], ["tfc/Configurations/Classes/Sniper.cfg", 1194, 6], ["tfc/Configurations/Classes/Sniper.cfg", 1239, 6], ["tfc/Configurations/Classes/Sniper.cfg", 1301, 6]], "commands": ["+Fire"], "group": "Combat", "label": "Fire"}, {"scope": "", "key": "MOUSE5", "refs": [["tfc/Configurations/Binds/Binds.cfg", 552, 6]], "commands": ["+grenade1"], "group": "Combat", "label": "Primary grenade"}, {"scope": "", "key": "MOUSE4", "refs": [["tfc/Configurations/Binds/Binds.cfg", 589, 6]], "commands": ["+grenade2"], "group": "Combat", "label": "Secondary grenade"}, {"scope": "", "key": "SPACE", "refs": [["tfc/Configurations/Binds/Binds.cfg", 696, 5]], "commands": ["+hop"], "group": "Movement", "label": "Jump"}, {"scope": "", "key": "MWHEELDOWN", "refs": [["tfc/Configurations/Binds/Binds.cfg", 728, 10]], "commands": ["+hop"], "group": "Movement", "label": "Jump"}, {"scope": "", "key": "ESCAPE", "refs": [["tfc/Configurations/Binds/Binds.cfg", 830, 6]], "commands": ["cancelselect"], "group": "General", "label": "Cancel selection"}, {"scope": "", "key": "CAPSLOCK", "refs": [["tfc/Configurations/Binds/Binds.cfg", 870, 8]], "commands": ["netgraphtoggle"], "group": "General", "label": "Toggle network graph"}, {"scope": "", "key": "END", "refs": [["tfc/Configurations/Binds/Binds.cfg", 912, 3]], "commands": ["information"], "group": "General", "label": "Class information"}, {"scope": "", "key": "I", "refs": [["tfc/Configurations/Binds/Binds.cfg", 951, 1]], "commands": ["flaginfo"], "group": "General", "label": "Flag information"}, {"scope": "", "key": "SHIFT", "refs": [["tfc/Configurations/Binds/Binds.cfg", 987, 5]], "commands": ["+speed"], "group": "Movement", "label": "Walk"}, {"scope": "", "key": "K", "refs": [["tfc/Configurations/Binds/Binds.cfg", 1021, 1]], "commands": ["killsound"], "group": "General", "label": "Stop sounds and hide weapon"}, {"scope": "", "key": "CTRL", "refs": [["tfc/Configurations/Binds/Binds.cfg", 1058, 4]], "commands": ["+duck"], "group": "Movement", "label": "Crouch"}, {"scope": "", "key": "TAB", "refs": [["tfc/Configurations/Binds/Binds.cfg", 1091, 3]], "commands": ["+scores"], "group": "General", "label": "Scoreboard"}, {"scope": "", "key": "`", "refs": [["tfc/Configurations/Binds/Binds.cfg", 1196, 1]], "commands": ["toggleconsole"], "group": "General", "label": "Console"}, {"scope": "", "key": "~", "refs": [["tfc/Configurations/Binds/Binds.cfg", 1237, 1]], "commands": ["toggleconsole"], "group": "General", "label": "Console"}, {"scope": "", "key": "P", "refs": [["tfc/Configurations/Binds/Binds.cfg", 1348, 1]], "commands": ["+@"], "group": "Chat", "label": "Share health and armor in public chat"}, {"scope": "", "key": "O", "refs": [["tfc/Configurations/Binds/Binds.cfg", 1378, 1]], "commands": ["say gg %i"], "group": "Chat", "label": "Say gg in public chat"}, {"scope": "", "key": "U", "refs": [["tfc/Configurations/Binds/Binds.cfg", 1415, 1]], "commands": ["messagemode2"], "group": "Chat", "label": "Team chat"}, {"scope": "", "key": "Y", "refs": [["tfc/Configurations/Binds/Binds.cfg", 1455, 1]], "commands": ["messagemode"], "group": "Chat", "label": "Public chat"}, {"scope": "", "key": "1", "refs": [["tfc/Configurations/Binds/Binds.cfg", 1564, 1], ["tfc/Configurations/Classes/Spy.cfg", 2560, 1], ["tfc/Configurations/Classes/Spy.cfg", 2687, 1], ["tfc/Configurations/Classes/Spy.cfg", 2865, 1], ["tfc/Configurations/Scripts/Scripts.cfg", 1235, 1], ["tfc/Configurations/Scripts/Scripts.cfg", 1984, 1], ["tfc/Configurations/Scripts/Scripts.cfg", 2140, 1]], "commands": ["1"], "group": "Slots", "label": "Slot 1"}, {"scope": "", "key": "2", "refs": [["tfc/Configurations/Binds/Binds.cfg", 1593, 1], ["tfc/Configurations/Classes/Spy.cfg", 2570, 1], ["tfc/Configurations/Classes/Spy.cfg", 2698, 1], ["tfc/Configurations/Classes/Spy.cfg", 2876, 1], ["tfc/Configurations/Scripts/Scripts.cfg", 1315, 1], ["tfc/Configurations/Scripts/Scripts.cfg", 1997, 1], ["tfc/Configurations/Scripts/Scripts.cfg", 2150, 1]], "commands": ["2"], "group": "Slots", "label": "Slot 2"}, {"scope": "", "key": "3", "refs": [["tfc/Configurations/Binds/Binds.cfg", 1622, 1], ["tfc/Configurations/Classes/Spy.cfg", 2580, 1], ["tfc/Configurations/Classes/Spy.cfg", 2709, 1], ["tfc/Configurations/Classes/Spy.cfg", 2887, 1], ["tfc/Configurations/Scripts/Scripts.cfg", 1396, 1], ["tfc/Configurations/Scripts/Scripts.cfg", 2010, 1], ["tfc/Configurations/Scripts/Scripts.cfg", 2160, 1]], "commands": ["3"], "group": "Slots", "label": "Slot 3"}, {"scope": "", "key": "4", "refs": [["tfc/Configurations/Binds/Binds.cfg", 1651, 1], ["tfc/Configurations/Classes/Spy.cfg", 2590, 1], ["tfc/Configurations/Classes/Spy.cfg", 2720, 1], ["tfc/Configurations/Classes/Spy.cfg", 2898, 1], ["tfc/Configurations/Scripts/Scripts.cfg", 1477, 1], ["tfc/Configurations/Scripts/Scripts.cfg", 2023, 1], ["tfc/Configurations/Scripts/Scripts.cfg", 2170, 1]], "commands": ["4"], "group": "Slots", "label": "Slot 4"}, {"scope": "", "key": "5", "refs": [["tfc/Configurations/Binds/Binds.cfg", 1680, 1], ["tfc/Configurations/Classes/Spy.cfg", 2600, 1], ["tfc/Configurations/Classes/Spy.cfg", 2731, 1], ["tfc/Configurations/Classes/Spy.cfg", 2909, 1], ["tfc/Configurations/Scripts/Scripts.cfg", 1556, 1], ["tfc/Configurations/Scripts/Scripts.cfg", 2036, 1], ["tfc/Configurations/Scripts/Scripts.cfg", 2180, 1]], "commands": ["5"], "group": "Slots", "label": "Slot 5"}, {"scope": "", "key": "6", "refs": [["tfc/Configurations/Binds/Binds.cfg", 1709, 1], ["tfc/Configurations/Classes/Spy.cfg", 2610, 1], ["tfc/Configurations/Classes/Spy.cfg", 2742, 1], ["tfc/Configurations/Classes/Spy.cfg", 2920, 1], ["tfc/Configurations/Scripts/Scripts.cfg", 1635, 1], ["tfc/Configurations/Scripts/Scripts.cfg", 2049, 1], ["tfc/Configurations/Scripts/Scripts.cfg", 2190, 1]], "commands": ["6"], "group": "Slots", "label": "Slot 6"}, {"scope": "", "key": "7", "refs": [["tfc/Configurations/Binds/Binds.cfg", 1738, 1], ["tfc/Configurations/Classes/Spy.cfg", 2620, 1], ["tfc/Configurations/Classes/Spy.cfg", 2753, 1], ["tfc/Configurations/Classes/Spy.cfg", 2931, 1], ["tfc/Configurations/Scripts/Scripts.cfg", 1713, 1], ["tfc/Configurations/Scripts/Scripts.cfg", 2062, 1], ["tfc/Configurations/Scripts/Scripts.cfg", 2200, 1]], "commands": ["7"], "group": "Slots", "label": "Slot 7"}, {"scope": "", "key": "8", "refs": [["tfc/Configurations/Binds/Binds.cfg", 1767, 1], ["tfc/Configurations/Classes/Spy.cfg", 2630, 1], ["tfc/Configurations/Classes/Spy.cfg", 2764, 1], ["tfc/Configurations/Classes/Spy.cfg", 2942, 1], ["tfc/Configurations/Scripts/Scripts.cfg", 1790, 1], ["tfc/Configurations/Scripts/Scripts.cfg", 2075, 1], ["tfc/Configurations/Scripts/Scripts.cfg", 2210, 1]], "commands": ["8"], "group": "Slots", "label": "Slot 8"}, {"scope": "", "key": "9", "refs": [["tfc/Configurations/Binds/Binds.cfg", 1796, 1], ["tfc/Configurations/Classes/Spy.cfg", 2640, 1], ["tfc/Configurations/Classes/Spy.cfg", 2775, 1], ["tfc/Configurations/Classes/Spy.cfg", 2953, 1], ["tfc/Configurations/Scripts/Scripts.cfg", 1872, 1], ["tfc/Configurations/Scripts/Scripts.cfg", 2088, 1], ["tfc/Configurations/Scripts/Scripts.cfg", 2220, 1]], "commands": ["9"], "group": "Slots", "label": "Slot 9"}, {"scope": "", "key": "0", "refs": [["tfc/Configurations/Binds/Binds.cfg", 1825, 1], ["tfc/Configurations/Scripts/Scripts.cfg", 1948, 1], ["tfc/Configurations/Scripts/Scripts.cfg", 2101, 1], ["tfc/Configurations/Scripts/Scripts.cfg", 2230, 1]], "commands": ["0"], "group": "Slots", "label": "Slot 0"}, {"scope": "", "key": "Q", "refs": [["tfc/Configurations/Binds/Binds.cfg", 1924, 1]], "commands": ["lastinv"], "group": "Combat", "label": "Last weapon"}, {"scope": "", "key": "X", "refs": [["tfc/Configurations/Binds/Binds.cfg", 1959, 1]], "commands": ["discard"], "group": "Combat", "label": "Discard ammo"}, {"scope": "", "key": "Z", "refs": [["tfc/Configurations/Binds/Binds.cfg", 1994, 1]], "commands": ["saveme"], "group": "Combat", "label": "Call for medic"}, {"scope": "", "key": "E", "refs": [["tfc/Configurations/Binds/Binds.cfg", 2028, 1]], "commands": ["+e"], "group": "Combat", "label": "Use, discard and reload"}, {"scope": "", "key": "R", "refs": [["tfc/Configurations/Binds/Binds.cfg", 2058, 1]], "commands": ["+reload"], "group": "Combat", "label": "Reload"}, {"scope": "", "key": "T", "refs": [["tfc/Configurations/Binds/Binds.cfg", 2163, 1]], "commands": ["impulse 201"], "group": "General", "label": "Spray logo"}, {"scope": "", "key": "V", "refs": [["tfc/Configurations/Binds/Binds.cfg", 2202, 1]], "commands": ["+commandmenu"], "group": "General", "label": "Command menu"}, {"scope": "", "key": "N", "refs": [["tfc/Configurations/Binds/Binds.cfg", 2242, 1]], "commands": ["changeclass"], "group": "General", "label": "Change class"}, {"scope": "", "key": "M", "refs": [["tfc/Configurations/Binds/Binds.cfg", 2281, 1]], "commands": ["changeteam"], "group": "General", "label": "Change team"}, {"scope": "", "key": "MWHEELUP", "refs": [["tfc/Configurations/Binds/Binds.cfg", 2389, 8]], "commands": ["tossflag"], "group": "Combat", "label": "Toss flag"}, {"scope": "", "key": "F", "refs": [["tfc/Configurations/Binds/Binds.cfg", 2425, 1]], "commands": ["zv"], "group": "Combat", "label": "Toggle zoom"}, {"scope": "", "key": "F12", "refs": [["tfc/Configurations/Classes/Demoman.cfg", 390, 3], ["tfc/Configurations/Classes/Engineer.cfg", 384, 3], ["tfc/Configurations/Classes/Heavy.cfg", 379, 3], ["tfc/Configurations/Classes/Medic.cfg", 375, 3], ["tfc/Configurations/Classes/Pyro.cfg", 377, 3], ["tfc/Configurations/Classes/Scout.cfg", 371, 3], ["tfc/Configurations/Classes/Sniper.cfg", 380, 3], ["tfc/Configurations/Classes/Soldier.cfg", 389, 3], ["tfc/Configurations/Classes/Spy.cfg", 368, 3]], "commands": ["exec Configurations/Classes/Demoman.cfg", "exec Configurations/Classes/Engineer.cfg", "exec Configurations/Classes/Heavy.cfg", "exec Configurations/Classes/Medic.cfg", "exec Configurations/Classes/Pyro.cfg", "exec Configurations/Classes/Scout.cfg", "exec Configurations/Classes/Sniper.cfg", "exec Configurations/Classes/Soldier.cfg", "exec Configurations/Classes/Spy.cfg"], "group": "General", "label": "Reload class and announce to team"}, {"scope": "", "key": "\\", "refs": [["tfc/Configurations/Classes/Demoman.cfg", 457, 1], ["tfc/Configurations/Classes/Engineer.cfg", 452, 1], ["tfc/Configurations/Classes/Heavy.cfg", 444, 1], ["tfc/Configurations/Classes/Medic.cfg", 440, 1], ["tfc/Configurations/Classes/Pyro.cfg", 441, 1], ["tfc/Configurations/Classes/Scout.cfg", 436, 1], ["tfc/Configurations/Classes/Sniper.cfg", 446, 1], ["tfc/Configurations/Classes/Soldier.cfg", 456, 1], ["tfc/Configurations/Classes/Spy.cfg", 431, 1]], "commands": ["exec Configurations/Classes/Teamspeak/Demomanteamspeak.cfg", "exec Configurations/Classes/Teamspeak/Engineerteamspeak.cfg", "exec Configurations/Classes/Teamspeak/Heavyteamspeak.cfg", "exec Configurations/Classes/Teamspeak/Medicteamspeak.cfg", "exec Configurations/Classes/Teamspeak/Pyroteamspeak.cfg", "exec Configurations/Classes/Teamspeak/Scoutteamspeak.cfg", "exec Configurations/Classes/Teamspeak/Sniperteamspeak.cfg", "exec Configurations/Classes/Teamspeak/Soldierteamspeak.cfg", "exec Configurations/Classes/Teamspeak/Spyteamspeak.cfg"], "group": "General", "label": "Class team chat"}, {"scope": "Demoman", "key": "C", "refs": [["tfc/Configurations/Classes/Demoman.cfg", 543, 1]], "commands": ["class_special"], "description": "Look down, fire once and recenter. Equip the pipe launcher first.", "group": "Demoman", "label": "Pipe down"}, {"scope": "Demoman", "key": "MOUSE3", "refs": [["tfc/Configurations/Classes/Demoman.cfg", 654, 6]], "commands": ["+det5"], "description": "Hold to set a detpack with a 5-second timer.", "group": "Demoman", "label": "Detpack \u00b7 5 seconds"}, {"scope": "Demoman", "key": "X", "refs": [["tfc/Configurations/Classes/Demoman.cfg", 687, 1]], "commands": ["+det20"], "description": "Hold to set a detpack with a 20-second timer.", "group": "Demoman", "label": "Detpack \u00b7 20 seconds"}, {"scope": "Demoman", "key": "H", "refs": [["tfc/Configurations/Classes/Demoman.cfg", 721, 1]], "commands": ["+det50"], "description": "Hold to set a detpack with a 50-second timer.", "group": "Demoman", "label": "Detpack \u00b7 50 seconds"}, {"scope": "Demoman", "key": "MOUSE2", "refs": [["tfc/Configurations/Classes/Demoman.cfg", 1065, 6]], "commands": ["lastinv; detpipe; slot5"], "description": "Switch weapons, detonate deployed pipes and select slot 5.", "group": "Demoman", "label": "Detonate pipes"}, {"scope": "Demoman", "key": "G", "refs": [["tfc/Configurations/Classes/Demoman.cfg", 1677, 1]], "commands": ["+pipe_trap"], "description": "Hold to turn and fire downward. Release to recenter. Equip the pipe launcher first.", "group": "Demoman", "label": "Automatic pipe trap"}, {"scope": "Engineer", "key": "C", "refs": [["tfc/Configurations/Classes/Engineer.cfg", 539, 1]], "commands": ["class_special"], "description": "Destroy your deployed dispenser.", "group": "Engineer", "label": "Detonate dispenser"}, {"scope": "Engineer", "key": "H", "refs": [["tfc/Configurations/Classes/Engineer.cfg", 580, 1]], "commands": ["class_special3"], "description": "Use the class zoom command, separate from the shared FOV toggle.", "group": "Engineer", "label": "Zoom"}, {"scope": "Engineer", "key": "E", "refs": [["tfc/Configurations/Classes/Engineer.cfg", 622, 1]], "commands": ["+use"], "description": "Interact without the shared discard and reload script.", "group": "Engineer", "label": "Use"}, {"scope": "Engineer", "key": "MOUSE2", "refs": [["tfc/Configurations/Classes/Engineer.cfg", 1074, 6]], "commands": ["+dispenser"], "description": "Dismantle or detonate the existing dispenser and start building a replacement.", "group": "Engineer", "label": "Build dispenser"}, {"scope": "Engineer", "key": "K", "refs": [["tfc/Configurations/Classes/Engineer.cfg", 1284, 1]], "commands": ["+telent"], "description": "Remove the current entrance and start building another.", "group": "Engineer", "label": "Teleporter entrance"}, {"scope": "Engineer", "key": "L", "refs": [["tfc/Configurations/Classes/Engineer.cfg", 1490, 1]], "commands": ["+telexit"], "description": "Remove the current exit and start building another.", "group": "Engineer", "label": "Teleporter exit"}, {"scope": "Engineer", "key": "J", "refs": [["tfc/Configurations/Classes/Engineer.cfg", 1689, 1]], "commands": ["+sentry"], "description": "Remove the current sentry and start building another.", "group": "Engineer", "label": "Build sentry"}, {"scope": "Heavy", "key": "MOUSE2", "refs": [["tfc/Configurations/Classes/Heavy.cfg", 528, 6]], "commands": ["class_special2"], "description": "Switch the frame rate cap between 200 and 239.5 FPS.", "group": "Heavy", "label": "FPS toggle"}, {"scope": "Medic", "key": "MOUSE2", "refs": [["tfc/Configurations/Classes/Medic.cfg", 524, 6]], "commands": ["+attack2"], "description": "Use the equipped weapon\u2019s secondary attack.", "group": "Medic", "label": "Secondary attack"}, {"scope": "Medic", "key": "C", "refs": [["tfc/Configurations/Classes/Medic.cfg", 560, 1]], "commands": ["tossflag"], "description": "Drop the flag and notify your team with health and armor.", "group": "Medic", "label": "Toss flag"}, {"scope": "Pyro", "key": "MOUSE2", "refs": [["tfc/Configurations/Classes/Pyro.cfg", 922, 6]], "commands": ["+flameon"], "description": "Hold to use the flamethrower. Release to switch back.", "group": "Pyro", "label": "Quick flamethrower"}, {"scope": "Scout", "key": "C", "refs": [["tfc/Configurations/Classes/Scout.cfg", 520, 1]], "commands": ["class_special"], "description": "Check the current flag status.", "group": "Scout", "label": "Flag information"}, {"scope": "Scout", "key": "MOUSE2", "refs": [["tfc/Configurations/Classes/Scout.cfg", 561, 6]], "commands": ["class_special2"], "description": "Drop the flag and notify your team with health and armor.", "group": "Scout", "label": "Toss flag"}, {"scope": "Sniper", "key": "C", "refs": [["tfc/Configurations/Classes/Sniper.cfg", 531, 1]], "commands": ["class_special"], "description": "Switch between normal fire and click-to-charge sniper controls.", "group": "Sniper", "label": "Rifle charge toggle"}, {"scope": "Sniper", "key": "MOUSE2", "refs": [["tfc/Configurations/Classes/Sniper.cfg", 572, 6]], "commands": ["+attack2"], "description": "Use the equipped weapon\u2019s secondary attack.", "group": "Sniper", "label": "Secondary attack"}, {"scope": "Soldier", "key": "C", "refs": [["tfc/Configurations/Classes/Soldier.cfg", 840, 1]], "commands": ["+rktdkjmp"], "description": "Look down, jump and fire. Hold to stay crouched. Equip the launcher first.", "group": "Soldier", "label": "Arc rocket jump"}, {"scope": "Soldier", "key": "G", "refs": [["tfc/Configurations/Classes/Soldier.cfg", 1243, 1]], "commands": ["+HighRocketJump"], "description": "Jump, fire and crouch together, then center your view. Equip the launcher first.", "group": "Soldier", "label": "Vertical rocket jump"}, {"scope": "Soldier", "key": "MOUSE3", "refs": [["tfc/Configurations/Classes/Soldier.cfg", 1589, 6]], "commands": ["+skip"], "description": "Fire during a short crouch jump and quickly recenter. Equip the launcher first.", "group": "Soldier", "label": "Skip rocket jump"}, {"scope": "Soldier", "key": "MOUSE2", "refs": [["tfc/Configurations/Classes/Soldier.cfg", 2087, 6]], "commands": ["+qfire"], "description": "Hold to fire the super shotgun. Release to return to the previous weapon.", "group": "Soldier", "label": "Quick shotgun"}, {"scope": "Spy", "key": "C", "refs": [["tfc/Configurations/Classes/Spy.cfg", 513, 1]], "commands": ["class_special"], "description": "Discard spare ammunition and trigger silent feign.", "group": "Spy", "label": "Feign death"}, {"scope": "Spy", "key": "MOUSE2", "refs": [["tfc/Configurations/Classes/Spy.cfg", 554, 6]], "commands": ["class_special2"], "description": "Use the class zoom command, separate from the shared FOV toggle.", "group": "Spy", "label": "Zoom"}, {"scope": "Spy", "key": "MOUSE1", "refs": [["tfc/Configurations/Classes/Spy.cfg", 689, 6]], "commands": ["+spyattack"], "description": "Fire and attempt to restore your last disguise on release.", "group": "Spy", "label": "Spy attack"}, {"scope": "Spy", "key": "PGUP", "refs": [["tfc/Configurations/Classes/Spy.cfg", 989, 4]], "commands": ["+enemy_disguise"], "description": "Hold and press a weapon slot key from 1 to 9 to choose an enemy class.", "group": "Spy", "label": "Enemy disguise"}, {"scope": "Spy", "key": "PGDN", "refs": [["tfc/Configurations/Classes/Spy.cfg", 1032, 4]], "commands": ["+friendly_disguise"], "description": "Hold and press a weapon slot key from 1 to 9 to choose a friendly class.", "group": "Spy", "label": "Friendly disguise"}, {"scope": "", "key": "F1", "refs": [["tfc/Configurations/Comms/Comms.cfg", 166, 2]], "commands": ["say_team Incoming Enemy [Main]"], "group": "Callouts", "label": "Incoming Enemy [Main]"}, {"scope": "", "key": "F2", "refs": [["tfc/Configurations/Comms/Comms.cfg", 224, 2]], "commands": ["say_team Incoming Enemy [Secondary]"], "group": "Callouts", "label": "Incoming Enemy [Secondary]"}, {"scope": "", "key": "F3", "refs": [["tfc/Configurations/Comms/Comms.cfg", 287, 2]], "commands": ["say_team Multiple Enemies Incoming"], "group": "Callouts", "label": "Multiple Enemies Incoming"}, {"scope": "", "key": "F4", "refs": [["tfc/Configurations/Comms/Comms.cfg", 349, 2]], "commands": ["say_team Enemy in Basement"], "group": "Callouts", "label": "Enemy in Basement"}, {"scope": "", "key": "F5", "refs": [["tfc/Configurations/Comms/Comms.cfg", 403, 2]], "commands": ["say_team Flag in Danger"], "group": "Callouts", "label": "Flag in Danger"}, {"scope": "", "key": "F6", "refs": [["tfc/Configurations/Comms/Comms.cfg", 454, 2]], "commands": ["say_team Enemy SG Down"], "group": "Callouts", "label": "Enemy SG Down"}, {"scope": "", "key": "F7", "refs": [["tfc/Configurations/Comms/Comms.cfg", 504, 2]], "commands": ["say_team Taking [Main]"], "group": "Callouts", "label": "Taking [Main]"}, {"scope": "", "key": "F8", "refs": [["tfc/Configurations/Comms/Comms.cfg", 554, 2]], "commands": ["say_team Taking [Secondary]"], "group": "Callouts", "label": "Taking [Secondary]"}, {"scope": "", "key": "F9", "refs": [["tfc/Configurations/Comms/Comms.cfg", 609, 2]], "commands": ["say_team Capping Soon"], "group": "Callouts", "label": "Capping Soon"}, {"scope": "", "key": "F10", "refs": [["tfc/Configurations/Comms/Comms.cfg", 658, 3]], "commands": ["say_team Need help on Offense"], "group": "Callouts", "label": "Need help on Offense"}, {"scope": "", "key": "F11", "refs": [["tfc/Configurations/Comms/Comms.cfg", 715, 3]], "commands": ["say rq"], "group": "Callouts", "label": "All chat / rq"}, {"scope": "", "key": "UPARROW", "refs": [["tfc/Configurations/Comms/Comms.cfg", 819, 7]], "commands": ["say_team Acknowledged"], "group": "Callouts", "label": "Acknowledged"}, {"scope": "", "key": "DOWNARROW", "refs": [["tfc/Configurations/Comms/Comms.cfg", 868, 9]], "commands": ["say_team Negative"], "group": "Callouts", "label": "Negative"}, {"scope": "", "key": "LEFTARROW", "refs": [["tfc/Configurations/Comms/Comms.cfg", 913, 9]], "commands": ["say_team Covering Spiral"], "group": "Callouts", "label": "Covering Spiral"}, {"scope": "", "key": "RIGHTARROW", "refs": [["tfc/Configurations/Comms/Comms.cfg", 965, 10]], "commands": ["say_team Covering Elevator"], "group": "Callouts", "label": "Covering Elevator"}, {"scope": "", "key": "BACKSPACE", "refs": [["tfc/Configurations/Comms/Comms.cfg", 1089, 9]], "commands": ["say_team Good job"], "group": "Callouts", "label": "Good job"}, {"scope": "", "key": "'", "refs": [["tfc/Configurations/Comms/Comms.cfg", 1134, 1]], "commands": ["say_team Roger that"], "group": "Callouts", "label": "Roger that"}, {"scope": "", "key": "KP_END", "refs": [["tfc/Configurations/Comms/Comms.cfg", 1251, 6]], "commands": ["say_team Spotted a spy disguised as scout"], "group": "Callouts", "label": "Spotted a spy disguised as scout"}, {"scope": "", "key": "KP_DOWNARROW", "refs": [["tfc/Configurations/Comms/Comms.cfg", 1320, 12]], "commands": ["say_team Spotted a spy disguised as sniper"], "group": "Callouts", "label": "Spotted a spy disguised as sniper"}, {"scope": "", "key": "KP_PGDN", "refs": [["tfc/Configurations/Comms/Comms.cfg", 1390, 7]], "commands": ["say_team Spotted a spy disguised as soldier"], "group": "Callouts", "label": "Spotted a spy disguised as soldier"}, {"scope": "", "key": "KP_LEFTARROW", "refs": [["tfc/Configurations/Comms/Comms.cfg", 1461, 12]], "commands": ["say_team Spotted a spy disguised as demoman"], "group": "Callouts", "label": "Spotted a spy disguised as demoman"}, {"scope": "", "key": "KP_5", "refs": [["tfc/Configurations/Comms/Comms.cfg", 1532, 4]], "commands": ["say_team Spotted a spy disguised as medic"], "group": "Callouts", "label": "Spotted a spy disguised as medic"}, {"scope": "", "key": "KP_RIGHTARROW", "refs": [["tfc/Configurations/Comms/Comms.cfg", 1601, 13]], "commands": ["say_team Spotted a spy disguised as hwguy"], "group": "Callouts", "label": "Spotted a spy disguised as hwguy"}, {"scope": "", "key": "KP_HOME", "refs": [["tfc/Configurations/Comms/Comms.cfg", 1670, 7]], "commands": ["say_team Spotted a spy disguised as pyro"], "group": "Callouts", "label": "Spotted a spy disguised as pyro"}, {"scope": "", "key": "KP_UPARROW", "refs": [["tfc/Configurations/Comms/Comms.cfg", 1738, 10]], "commands": ["say_team Spotted a spy disguised as friendly spy"], "group": "Callouts", "label": "Spotted a spy disguised as friendly spy"}, {"scope": "", "key": "KP_PGUP", "refs": [["tfc/Configurations/Comms/Comms.cfg", 1814, 7]], "commands": ["say_team Spotted a spy disguised as engineer"], "group": "Callouts", "label": "Spotted a spy disguised as engineer"}, {"scope": "", "key": "KP_INS", "refs": [["tfc/Configurations/Comms/Comms.cfg", 1886, 6]], "commands": ["say_team Spotted a spy without disguise"], "group": "Callouts", "label": "Spotted a spy without disguise"}, {"scope": "", "key": "ALT", "refs": [["tfc/Configurations/Scripts/Scripts.cfg", 2245, 3]], "commands": ["+alt_spy"], "group": "Chat", "label": "Hold for spy callouts"}]];
+const $=s=>document.querySelector(s),nav=$('nav'),search=$('input'),dialog=$('dialog'),picker=$('select'),accept=$('#accept'),historyStack=[];
+// Pair existing duplicate actions, retaining their original data offsets and storage indices.
+const originalCount=rows.length;
+for(let i=0;i<originalCount;i++){
+ const r=rows[i];
+ if(r.secondary)continue;
+ const duplicate=rows.findIndex((x,j)=>j>i&&j<originalCount&&x.scope===r.scope&&x.group===r.group&&x.commands.join('|')===r.commands.join('|'));
+ r.alt=duplicate<0?rows.length:duplicate;
+ if(duplicate<0)rows.push({...r,key:'',extra:true});
+ Object.assign(rows[r.alt],{secondary:true,parent:i});
+}
+let group='Movement',keys=rows.map(r=>r.key),target=null;
+const legacyKey='tfc.keys.layout.v1',storageKey='tfc.keys.layout.v3';
+const legacyIds=[":W", ":A", ":S", ":D", ":MOUSE1", ":MOUSE5", ":MOUSE4", ":SPACE", ":MWHEELDOWN", ":ESCAPE", ":CAPSLOCK", ":END", ":I", ":SHIFT", ":K", ":CTRL", ":TAB", ":`", ":~", ":P", ":O", ":U", ":Y", ":1", ":2", ":3", ":4", ":5", ":6", ":7", ":8", ":9", ":0", ":C", ":MOUSE2", ":H", ":Q", ":X", ":Z", ":E", ":R", ":T", ":V", ":N", ":M", ":MWHEELUP", ":F", ":F12", ":\\", "Demoman:MOUSE3", "Demoman:X", "Demoman:H", "Demoman:MOUSE2", "Demoman:G", "Engineer:E", "Engineer:MOUSE2", "Engineer:K", "Engineer:L", "Engineer:J", "Heavy:PGUP", "Medic:MOUSE2", "Medic:C", "Pyro:MOUSE2", "Sniper:MOUSE2", "Soldier:C", "Soldier:G", "Soldier:MOUSE3", "Soldier:MOUSE2", "Spy:MOUSE1", "Spy:PGUP", "Spy:PGDN", ":F1", ":F2", ":F3", ":F4", ":F5", ":F6", ":F7", ":F8", ":F9", ":F10", ":F11", ":UPARROW", ":DOWNARROW", ":LEFTARROW", ":RIGHTARROW", ":BACKSPACE", ":'", ":KP_END", ":KP_DOWNARROW", ":KP_PGDN", ":KP_LEFTARROW", ":KP_5", ":KP_RIGHTARROW", ":KP_HOME", ":KP_UPARROW", ":KP_PGUP", ":KP_INS", ":ALT"];
+// The first release stored primary keys followed by optional secondary slots.
+function upgrade(old){
+ const offsets=new Map();let extra=legacyIds.length;
+ for(const [i,id] of legacyIds.entries()){
+  if(offsets.has(id))continue;
+  const other=id===':SPACE'?':MWHEELDOWN':id===':`'?':~':null;
+  offsets.set(id,[i,other?legacyIds.indexOf(other):extra++]);
+  if(other)offsets.set(other,[legacyIds.indexOf(other)]);
+ }
+ return rows.map(r=>{
+  const base=r.secondary?rows[r.parent]:r;
+  const slot=offsets.get(base.scope+':'+base.key)||offsets.get(':'+base.key);
+  return old[slot?.[Number(!!r.secondary)]]??r.key;
+ });
+}
+const defaultFov=[110,45],fovStorage=legacyKey+'.fov';
+let fov=defaultFov;
+function validFov(v){
+ return Array.isArray(v)&&v.length===2&&v.every(n=>Number.isInteger(n)&&n>0&&n<180)&&v[0]!==v[1];
+}
+try{const saved=JSON.parse(localStorage.getItem(fovStorage));if(validFov(saved))fov=saved}catch{}
+const fovChanges=()=>fov.flatMap((v,i)=>v===defaultFov[i]?[]:[(i?'Zoom':'Normal')+' FOV · '+defaultFov[i]+'° → '+v+'°']);
+function editFov(){
+ $('#normal').value=fov[0];$('#zoom').value=fov[1];$('#fovError').textContent='';
+ $('#fovs').showModal();$('#normal').select();
+}
+$('#cancelFov').onclick=()=>$('#fovs').close();
+$('#fovForm').onsubmit=e=>{
+ e.preventDefault();
+ const values=[$('#normal').valueAsNumber,$('#zoom').valueAsNumber];
+ if(!validFov(values)){$('#fovError').textContent='Choose two different whole numbers from 1 to 179.';return}
+ if(values.some((v,i)=>v!==fov[i]))commit(keys,values);
+ $('#fovs').close();
+};
+function remember(){
+ try{localStorage.setItem(autoStorage,JSON.stringify(settings))}catch{}
+ try{localStorage.setItem(fovStorage,JSON.stringify(fov))}catch{}
+ try{localStorage.setItem(storageKey,JSON.stringify(keys))}catch{}
+}
+for(const r of rows)if(r.group==="Chat"||r.group==="Callouts")r.group="Comms";
+const groups={'Shared keys':['Movement','Combat','Comms','General','Slots'],'Settings':['Autoexec'],'Classes':['Scout','Sniper','Soldier','Demoman','Medic','Heavy','Pyro','Spy','Engineer']};
+const title=g=>({General:'Other',Slots:'Number Slots',Combat:'Combat'}[g]||g);
+const num='INS END DOWNARROW PGDN LEFTARROW 5 RIGHTARROW HOME UPARROW PGUP'.split(' ').map(x=>'KP_'+x);
+const pretty=k=>!k?"None":num.includes(k)?'Num '+num.indexOf(k):({MWHEELDOWN:'Wheel ↓',MWHEELUP:'Wheel ↑',UPARROW:'↑',DOWNARROW:'↓',LEFTARROW:'←',RIGHTARROW:'→'}[k]||k.replace('MOUSE','Mouse ').replace('KP_','Num ').replace(/^([A-Z])([A-Z]+)$/,(_,a,b)=>a+b.toLowerCase()));
+const options=[...new Set([...keys.filter(Boolean),...'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789,./[]-=',...('MOUSE3 PGUP PGDN ENTER PAUSE KP_SLASH UPARROW DOWNARROW LEFTARROW RIGHTARROW HOME INS DEL KP_PLUS KP_MINUS KP_ENTER KP_DEL * MWHEELUP MWHEELDOWN'.split(' ')),...Array.from({length:12},(_,i)=>'F'+(i+1))])].sort();
+try{
+ let saved=JSON.parse(localStorage.getItem(storageKey));
+ // Drop the retired Heavy Page Up action and its optional secondary slot.
+ const v2=JSON.parse(localStorage.getItem('tfc.keys.layout.v2'));
+ if(!saved&&Array.isArray(v2)&&v2.length===206)saved=v2.filter((_,i)=>i!==60&&i!==161);
+ const old=JSON.parse(localStorage.getItem(legacyKey));
+ if(!saved&&Array.isArray(old))saved=upgrade(old);
+ if(Array.isArray(saved)){
+  if(saved.length===originalCount)saved.push(...keys.slice(originalCount));
+  const used=saved.map((k,i)=>k&&rows[i]?.scope+':'+k).filter(Boolean);
+  if(saved.length===rows.length&&saved.every((k,i)=>options.includes(k)||(k===''&&rows[i].secondary))&&new Set(used).size===used.length)keys=saved;
+ }
+}catch{}
+options.forEach(k=>picker.add(new Option(pretty(k),k)));
+function el(parent,tag,str,cls=''){let e=document.createElement(tag);e.textContent=str;e.className=cls;parent.append(e);return e}
+for(let [category,items] of Object.entries(groups)){
+ el(nav,'strong',category);
+ for(let g of items){let b=el(nav,'button',title(g));b.dataset.g=g;if(category==='Shared keys')el(b,'span',rows.filter(r=>!r.secondary&&r.group===g).length);b.onclick=()=>{group=g;search.value='';render();scrollTo(0,0)}}
+}
+// A shared swap moves both columns of the key map across all classes.
+// Class edits move only that class. The original shared/class pairs are intentional.
+function move(layout,i,k){
+ const scope=rows[i].scope,old=layout[i];
+ if(!old||!k)return layout.map((v,j)=>i===j?k:v);
+ return layout.map((v,j)=>scope&&rows[j].scope!==scope?v:v===old?k:v===k?old:v);
+}
+function conflicts(layout){
+ const shared=new Map(),issues=[];
+ rows.forEach((r,i)=>{if(!r.scope&&layout[i])shared.set(layout[i],r)});
+ rows.forEach((r,i)=>{
+  const base=shared.get(layout[i]);
+  if(r.scope&&base&&(base.secondary||r.secondary||base.key!==r.key))
+   issues.push({i,text:r.scope+' / '+pretty(layout[i])+' — '+r.label+' would replace '+base.label+'.'});
+ });
+ return issues;
+}
+function changes(from,to){
+ return rows.flatMap((r,i)=>to[i]===from[i]?[]:[
+  (r.scope||'Shared')+' · '+r.label+(r.secondary?' (secondary)':'')+'   '+pretty(from[i])+' → '+pretty(to[i])
+ ]);
+}
+const autoPath='tfc/Configurations/Autoexec.cfg',autoStorage='tfc.quickconfig.auto.v1';
+const defaults=Object.fromEntries([...files[autoPath].matchAll(/^(\w+)[ \t]+"([^"]+)"/gm)].map(m=>[m[1],m[2]]));
+defaults.zoom_fov='45';defaults.custom='';
+const sections=[
+ ['Network rates',true,[
+ ['rate','Bandwidth rate','Requested receive bandwidth in bytes per second.','int'],
+ ['cl_cmdrate','Command rate','Outgoing commands per second.','int'],
+ ['cl_updaterate','Update rate','Requested server updates per second.','int'],
+ ['ex_interp','Interpolation','Time in seconds between received snapshots and displayed positions.','num']]],
+ ['Mouse and view',true,[
+ ['sensitivity','Mouse sensitivity','Mouse movement multiplier.','positive'],
+ ['default_fov','Normal FOV','Starting field of view in degrees. Also used by Toggle zoom.','fov'],
+ ['zoom_fov','Zoom FOV','Alternate view for the zoom key. Stored in Scripts.cfg.','fov'],
+ ['cl_bob','Weapon bob','Use 0.01 for weapon movement or 0 to disable it.','0.01']]],
+ ['Frame rate and display',true,[
+ ['fps_max','FPS limit','Starting cap. Heavy’s FPS toggle still selects 200 or 239.5.','num'],
+ ['fps_override','FPS override','Allow a frame rate above the standard cap.','1'],
+ ['gl_vsync','VSync','Synchronize rendering with the display refresh.','1'],
+ ['hud_fastswitch','Fast weapon switch','Select weapons without the extra confirmation when available.','1'],
+ ['hud_centerid','Center player ID','Show player identification near the center.','1'],
+ ['net_graph','Network graph','Show graph mode 3 on startup.','3'],
+ ['tfc_newmodels','New player models','Turn off to use the older TFC models.','1']]],
+ ['Tracers',false,[
+ ['green','Green tracers','Switch between the green preset and neutral white. Customize the channels below.','preset'],
+ ['tracerred','Red','Red channel intensity.','num'],['tracergreen','Green','Green channel intensity.','num'],['tracerblue','Blue','Blue channel intensity.','num'],
+ ['traceralpha','Opacity','Tracer visibility from 0 to 1.','alpha'],['tracerlength','Length','Length of each streak.','num'],
+ ['tracerspeed','Speed','Travel speed of the visual effect.','positive'],['traceroffset','Offset','Starting offset of the tracer.','signed']]],
+ ['Audio',false,[
+ ['_snd_mixahead','Audio buffer','Mix-ahead time in seconds.','num'],
+ ['s_rolloff','Rolloff','Sound attenuation with distance.','num'],['s_doppler','Doppler','Pitch shift strength.','num'],
+ ['s_distance','Distance','Audio distance scale.','num'],['s_min_distance','Minimum distance','Near-field distance setting.','num'],
+ ['s_dsp_3d','3D processing','Legacy audio processing.','1'],['hisound','High quality audio','Request higher quality sound.','1'],
+ ['s_a3d','A3D','Legacy hardware audio option.','1'],['s_eax','EAX','Legacy environmental audio option.','1']]],
+ ['Custom commands',false,[['custom','Additional commands','One command per line. Runs last on startup and class reload. Only use commands you trust.','text']]]
+];
+const fields=sections.flatMap(s=>s[2]),rgb=['tracerred','tracergreen','tracerblue'];
+const controls=new Map();
+let settings={};
+function current(id){
+ if(id==='default_fov'||id==='zoom_fov')return String(fov[Number(id==='zoom_fov')]);
+ if(id==='green')return rgb.every(k=>Number(current(k))===Number(defaults[k]))?'1':'0';
+ return settings[id]??defaults[id];
+}
+function checkValue(id,v,type){
+ if(typeof v!=='string')return false;
+ if(type==='text')return /^[\x20-\x7e\t\n]*$/.test(v)&&v.length<=8192;
+ if(!isNaN(+type))return v==='0'||v===type;
+ if(!/^-?(?:\d+\.?\d*|\.\d+)$/.test(v)||v.length>16)return false;
+ const n=Number(v);
+ return type==='signed'||(type==='int'?Number.isInteger(n)&&n>0:type==='positive'?n>0:type==='alpha'?n>=0&&n<=1:n>=0);
+}
+try{
+ const saved=JSON.parse(localStorage.getItem(autoStorage));
+ for(const [id,,,type] of fields)if(!['preset','fov'].includes(type)&&checkValue(id,saved?.[id],type))settings[id]=saved[id];
+}catch{}
+function autoText(){
+ let text=files[autoPath].replace(/^(\w+)([ \t]+)"([^"]+)"/gm,(line,id,gap)=>id==='setinfo'?line:id+gap+'"'+current(id)+'"');
+ if(settings.custom)text+='\r\n// Custom commands\r\n'+settings.custom.replace(/\n/g,'\r\n')+'\r\n';
+ return text;
+}
+const settingChanges=()=>Object.entries(settings).map(([id,v])=>id==='custom'?'Custom commands edited':id+' · '+defaults[id]+' → '+v);
+function updateAuto(){
+ for(const [id,{input,reset}] of controls){
+  const value=current(id);
+  if(input.type==='checkbox')input.checked=value!=='0';
+  else input.value=value;
+  reset.disabled=id==='green'?current(id)==='1':value===defaults[id];
+ }
+ $('#cfgPreview').textContent=autoText();
+ $('#autoError').textContent='';
+}
+function counters(){
+ const n=rows.filter((r,i)=>keys[i]!==r.key).length+fovChanges().length+settingChanges().length;
+ $('#count').textContent=n?n+' changed':'Preset active';$('#undo').disabled=!historyStack.length;
+}
+function applyInput(id,reset=false){
+ let next={...settings},views=fov.slice();
+ const {input,type}=controls.get(id);
+ const v=reset?defaults[id]:input.type==='checkbox'?(input.checked?type:'0'):input.value;
+ if(type==='preset'){
+  rgb.forEach(k=>{if(reset||input.checked)delete next[k];else next[k]='1'});
+ }else if(type==='fov'){
+  const idx=Number(id==='zoom_fov');
+  views[idx]=+v;
+  if(!validFov(views))return 'Choose two different whole-number FOVs from 1 to 179.';
+ }else{
+  if(!checkValue(id,v,type))return type==='text'?'Use plain ASCII commands, up to 8,192 characters.':type==='int'?'Enter a positive whole number.':type==='alpha'?'Enter a value from 0 to 1.':'Enter a valid number for this setting.';
+  if(v===defaults[id])delete next[id];else next[id]=v;
+ }
+ if(reset||type==='preset'||input.type==='checkbox'||!input.editing)historyStack.push({keys,fov,settings});
+ input.editing=!reset;
+ settings=next;fov=views;remember();review();counters();
+ if(reset||type==='preset')updateAuto();
+ else{
+  $('#cfgPreview').textContent=autoText();
+  controls.get(id).reset.disabled=current(id)===defaults[id];
+  if(rgb.includes(id)){
+   controls.get('green').input.checked=current('green')==='1';
+   controls.get('green').reset.disabled=current('green')==='1';
+  }
+ }
+ return '';
+}
+for(const [name,open,items] of sections){
+ const card=el($('#auto'),'details','');card.open=open;el(card,'summary',name);
+ for(const [id,label,hint,type] of items){
+  const row=el(card,'div','','setting'+(id==='custom'?' custom':''));
+  const lab=el(row,'label',label);lab.htmlFor='cfg-'+id;
+  if(!['green','custom','zoom_fov'].includes(id))el(lab,'code','  '+id);
+  el(lab,'small',hint);
+  const input=el(row,type==='text'?'textarea':'input','');input.id=lab.htmlFor;
+  if(type!=='text'){
+   input.type=type==='preset'||!isNaN(+type)?'checkbox':'number';
+   input.step=['int','fov'].includes(type)?'1':'any';
+  }
+  const reset=el(row,'button','Reset');reset.title='Errorist Default · '+(defaults[id]||'Restore');
+  reset.setAttribute('aria-label','Reset '+label);
+  if(type==='text')row.append(input);
+  controls.set(id,{input,type,reset});
+  input.oninput=()=>{
+   input.setCustomValidity('');
+   const problem=applyInput(id);
+   input.setCustomValidity(problem);
+   $('#autoError').textContent=problem;
+   if(problem){$('#save').disabled=true;input.reportValidity()}
+  };
+  input.onblur=()=>{
+   input.editing=false;
+   if(!input.validity.valid){input.setCustomValidity('');input.value=current(id);review();$('#autoError').textContent='Invalid entry reverted to the last saved value.'}
+  };
+  reset.onclick=()=>{$('#autoError').textContent=applyInput(id,true)};
+ }
+}
+const previewCard=el($('#auto'),'details','');
+el(previewCard,'summary','Live preview · Configurations/Autoexec.cfg');
+el(previewCard,'pre','').id='cfgPreview';
+function review(){
+ const issues=conflicts(keys),alerts=$('#alerts'),panel=$('#changes');
+ alerts.replaceChildren();$('#save').disabled=issues.length>0;
+ if(issues.length){
+  el(alerts,'strong','Resolve before exporting');
+  for(const {i,text} of issues){
+   const box=el(alerts,'div','');el(box,'p',text);
+   el(box,'button','Reassign '+rows[i].label).onclick=()=>capture(i);
+   const linked=rows[i].secondary?-1:rows.findIndex(r=>!r.scope&&r.key===rows[i].key);
+   const choices=[linked<0?null:keys[linked],rows[i].key,...'GJBLHOPIK',...options];
+   const fix=choices.find(k=>k&&k!==keys[i]&&!rows.some((r,j)=>r.scope===rows[i].scope&&keys[j]===k)&&!conflicts(move(keys,i,k)).some(a=>a.i===i));
+   if(fix)el(box,'button','Move to '+pretty(fix)).onclick=()=>commit(move(keys,i,fix));
+  }
+ }
+ const items=changes(rows.map(r=>r.key),keys).concat(fovChanges(),settingChanges());
+ panel.hidden=!items.length;
+ $('#changes summary').textContent='Review '+items.length+' change'+(items.length===1?'':'s')+' · 9 classes checked';
+ const list=$('#changes ol');list.replaceChildren();
+ items.forEach(msg=>el(list,'li',msg));
+
+}
+function preview(next,label){
+ const diff=changes(keys,next),problems=conflicts(next);
+ $('#promptText').textContent=[...diff,...(problems.length?['','Resolve these before export',...problems.map(p=>p.text)]:['','No new key conflicts across all 9 classes.'])].join('\n');
+ accept.hidden=false;accept.textContent=label;
+ accept.onclick=()=>{
+  if(diff.length)commit(next);
+  dialog.close();
+  if(problems.length)$('#alerts').scrollIntoView({block:'center'});
+ };
+}
+const expandedClasses=new Set();
+function render(){
+ review();
+ let q=search.value.trim().toLowerCase(),list=$('#list');list.replaceChildren();
+ nav.querySelectorAll('button').forEach(b=>b.classList.toggle('active',!q&&b.dataset.g===group));
+ $('h1').textContent=q?'Search results':title(group);
+ $('#hint').textContent=q?'Select a key to change it.':groups.Classes.includes(group)?'Edit these actions for this class only. Shared controls are listed separately below.':group==='Comms'?'Active in all classes. The rq message goes to public chat.':'Shared swaps move matching class bindings too. Review all changes before applying.';
+ counters();
+ const isAuto=group==='Autoexec';
+ search.hidden=isAuto;
+ $('article').hidden=isAuto;
+ $('#auto').hidden=!isAuto;
+ if(isAuto){
+  $('#hint').textContent='Changes save locally and apply to all classes. Servers may limit the rates you request.';
+  updateAuto();return;
+ }
+ const inClass=!q&&groups.Classes.includes(group);
+ let sharedPanel;
+ const overrides=new Set(keys.filter((_,i)=>rows[i].scope===group));
+
+ rows.map((r,i)=>({r,i})).sort((a,b)=>inClass?Number(!!b.r.scope)-Number(!!a.r.scope):0).forEach(({r,i})=>{
+ if(r.secondary)return;
+ const alt=keys[r.alt];
+ let k=keys[i];if(q?![r.label,k,pretty(k),alt,pretty(alt),r.group,r.description,...r.commands].join(' ').toLowerCase().includes(q):inClass?(r.scope?r.scope!==group:overrides.has(k)&&(!alt||overrides.has(alt))):r.group!==group)return;
+ let action=r.label;
+ if(inClass&&r.scope&&!list.querySelector('[data-section=class]')){
+  el(list,'div',group+' actions','bar').dataset.section='class';
+ }
+ if(inClass&&!r.scope&&!sharedPanel){
+  const cls=group;
+  sharedPanel=el(list,'details','','sharedPanel');
+  sharedPanel.dataset.section='shared';
+  sharedPanel.open=expandedClasses.has(cls);
+  const summary=el(sharedPanel,'summary','Shared Controls');
+  el(summary,'small','Changes here apply across all nine classes.');
+  sharedPanel.ontoggle=()=>{
+   if(!sharedPanel.isConnected)return;
+   if(sharedPanel.open)expandedClasses.add(cls);else expandedClasses.delete(cls);
+  };
+ }
+ let item=el(sharedPanel||list,'div','', 'row'),label=el(item,'div',action);
+ label.title=r.commands.join(' / ');
+ if(r.commands[0]==='zv'){
+  const edit=el(label,'button','FOV '+fov[0]+'° ↔ '+fov[1]+'° · Edit','fovEdit');
+  edit.onclick=editFov;
+ }
+ let overlaps=rows.filter((a,j)=>j!==i&&keys[j]===k&&(!a.scope||!r.scope));
+ let note=q?[title(r.group)]:inClass?[r.scope?group+' only':'Shared / '+title(r.group)]:[];
+ if(r.commands[0]==='+Fire'&&overlaps.some(a=>a.scope==='Spy'&&a.commands[0]==='+spyattack')){
+  note.push('Spy uses a custom fire script that tries to restore your last disguise on release.');
+  overlaps=overlaps.filter(a=>a.commands[0]!=='+spyattack');
+ }
+ if(overlaps.length&&!inClass&&!r.scope)note.push('Also used by '+overlaps.map(a=>a.scope||a.label).join(', '));
+ if(r.description)note=q?[r.scope,r.description]:[r.description];
+ if(note.length)el(label,'small',note.join(' · '));
+ if(k!==r.key)el(label,'em','Was '+pretty(r.key));
+ for(const j of [i,r.alt]){
+  const value=keys[j],second=j!==i;
+  if(inClass&&!r.scope&&value&&overrides.has(value)){el(item,'small','Overridden');continue}
+  const b=el(item,'button',value?pretty(value):'+ Add','key'+(!value?' empty':value!==rows[j].key?' changed':''));
+  b.setAttribute('aria-label',action+' — '+(second?'Secondary':'Primary')+' — '+pretty(value));
+  b.onclick=()=>capture(j);
+ }
+ })
+}
+
+function commit(next,values=fov,config=settings){historyStack.push({keys,fov,settings});settings=config;keys=next;fov=values;remember();render()}
+$('#undo').onclick=()=>{({keys,fov,settings}=historyStack.pop());remember();render()};
+search.oninput=render;
+$('#cancel').onclick=()=>dialog.close();
+$('#reset').onclick=()=>{target=null;$('#clearKey').hidden=true;accept.hidden=false;picker.hidden=true;$('h2').textContent='Load Errorist Default?';$('#promptText').textContent='Load Errorist’s controls for all nine classes, mouse sensitivity 1.1, 110° / 45° zoom, network rates and other Autoexec settings. This replaces your edits and clears added commands. Undo brings them back.';accept.textContent='Load preset';accept.onclick=()=>{commit(rows.map(r=>r.key),defaultFov,{});dialog.close()};dialog.showModal()};
+function capture(i){
+ $('#clearKey').hidden=!rows[i].secondary||!keys[i];
+ $('#clearKey').onclick=()=>{commit(move(keys,i,''));dialog.close()};
+ target=i;picker.hidden=false;picker.value=keys[i];$('h2').textContent=(rows[i].secondary?'Secondary · ':'Primary · ')+rows[i].label+(groups.Classes.includes(group)&&!rows[i].scope?' (all classes)':'');accept.hidden=true;
+ $('#promptText').textContent='Press a key, click a mouse button outside this box, scroll the wheel, or choose below. Esc cancels.';
+ dialog.showModal();$('#cancel').focus()
+}
+function choose(k){
+ if(!options.includes(k))return;
+ picker.value=k;
+ if(!keys[target]){
+  const clash=rows.findIndex((r,j)=>r.scope===rows[target].scope&&keys[j]===k);
+  if(clash>=0){
+   accept.hidden=true;
+   $('#promptText').textContent=pretty(k)+' is already assigned to '+rows[clash].label+'. Choose a free key or move that binding first.';
+   return;
+  }
+ }
+ const next=move(keys,target,k);
+ preview(next,k===keys[target]?'Keep key':changes(keys,next).length>1?'Swap':'Assign');
+}
+picker.onchange=()=>choose(picker.value);
+dialog.onclose=()=>{accept.hidden=false;target=null};
+window.addEventListener('keydown',e=>{
+ if(!dialog.open||target===null||e.key==='Escape'||e.key==='Tab')return;
+ if(e.target===picker&&['ArrowDown','ArrowUp','Enter'].includes(e.key))return;
+ e.preventDefault();if(e.repeat)return;
+ if(e.key==='Enter'&&!accept.hidden){accept.click();return}
+ let c=e.code.replace(/^(Shift|Control|Alt)(Left|Right)$/,'$1');
+ choose(({Space:'SPACE',Control:'CTRL',ArrowUp:'UPARROW',ArrowDown:'DOWNARROW',ArrowRight:'RIGHTARROW',ArrowLeft:'LEFTARROW',Insert:'INS',Delete:'DEL',PageDown:'PGDN',PageUp:'PGUP',NumpadEnter:'KP_ENTER',NumpadDecimal:'KP_DEL',NumpadAdd:'KP_PLUS',NumpadSubtract:'KP_MINUS',NumpadMultiply:'*',NumpadDivide:'KP_SLASH'}[c]||(/^Numpad\d$/.test(c)?num[+c.at(-1)]:e.key.length===1?e.key:c)).toUpperCase())
+});
+window.addEventListener('mousedown',e=>{if(dialog.open&&target!==null&&(e.button||e.target===dialog)){e.preventDefault();choose('MOUSE'+[1,3,2,4,5][e.button])}});
+window.addEventListener('mouseup',e=>{if(dialog.open&&e.button>=3)e.preventDefault()});
+window.oncontextmenu=e=>{if(dialog.open)e.preventDefault()};
+window.addEventListener('wheel',e=>{if(dialog.open&&target!==null){e.preventDefault();choose(e.deltaY>0?'MWHEELDOWN':'MWHEELUP')}},{passive:false});
+render();
+</script>
+<script>
+function archive(){
+ if(conflicts(keys).length)throw Error('Unresolved class conflicts');
+ const edits={},body=[],directory=[];
+ rows.forEach((r,i)=>{
+  if(keys[i]===r.key)return;
+  for(const [path,pos,len] of r.refs){
+   const data=files[path],start=data.lastIndexOf('\n',pos)+1;
+   const end=data.indexOf('\n',pos);
+   const limit=end<0?data.length:end+1;
+   const ops=edits[path]??=[];
+   if(!keys[i]){
+    // Only the original second hop and console binds have physical lines to remove.
+    ops.push([start,limit-start,'']);
+   }else if(!r.extra){
+    ops.push([pos,len,keys[i]]);
+   }else if(/^\s*alias\s/i.test(data.slice(start,pos))){
+    // Temporary rebinds inside Spy, Alt and Sniper aliases must cover both keys.
+    const m=data.slice(pos+len).match(/^\s+([^;"\s]+)/);
+    const at=pos+len+m[0].length;
+    ops.push([at,0,'; bind '+keys[i]+' '+m[1]]);
+   }else{
+    const command=data.slice(pos+len,limit).replace(/^"?\s+/,'').trimEnd();
+    const at=limit-(data.slice(start,limit).match(/[\r\n]*$/)[0].length);
+    ops.push([at,0,'\r\nbind    '+('"'+keys[i]+'"').padEnd(16)+command]);
+   }
+  }
+ });
+ const u=n=>[n&255,n>>>8&255],v=n=>[...u(n),...u(n>>>16)],bytes=s=>Uint8Array.from(s,c=>c.charCodeAt(0));
+ let offset=0;
+ for(let [path,data] of Object.entries(files)){
+ for(let [pos,len,key] of (edits[path]||[]).sort((a,b)=>b[0]-a[0]))data=data.slice(0,pos)+key+data.slice(pos+len);
+ if(path===autoPath)data=autoText();
+ if(path==='tfc/Configurations/Scripts/Scripts.cfg')
+  data=data.replace(/^(alias\s+(z[12])\s+"alias zv z[12]; fov )\d+"/gim,(_,prefix,z)=>prefix+fov[z==='z1'?1:0]+'"');
+ let buf=bytes(data),name=bytes(path),crc=-1;
+ for(let x of buf){crc^=x;for(let i=0;i<8;i++)crc=crc>>>1^(crc&1?0xedb88320:0)}
+ let fields=[...u(20),...v(0),...u(0),...u(0x5d8f),...v(~crc),...v(buf.length),...v(buf.length),...u(name.length),...u(0)];
+ let head=new Uint8Array([...v(0x04034b50),...fields,...name]);
+ body.push(head,buf);directory.push(...v(0x02014b50),...u(20),...fields,...v(0),...u(0),...v(0),...v(offset),...name);offset+=head.length+buf.length
+ }
+ let count=Object.keys(files).length;
+ return new Blob([...body,new Uint8Array(directory),new Uint8Array([...v(0x06054b50),...v(0),...u(count),...u(count),...v(directory.length),...v(offset),...u(0)])],{type:'application/zip'})
+}
+$('#save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(archive());a.download='TFC-QuickConfig.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)};
+</script>

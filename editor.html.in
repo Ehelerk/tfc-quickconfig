@@ -1,0 +1,494 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>TFC QuickConfig | Team Fortress Classic bind editor</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#121416;color:#f4f2ec;font:15px "Segoe UI",sans-serif;--orange:#ffa26a;--line:#323538;color-scheme:dark}
+header,section,footer,.row,.bar,nav button{display:flex;align-items:center;gap:12px}header{height:84px;border-bottom:1px solid var(--line);padding:0 4vw;background:#191b1e}
+b{font-size:21px;letter-spacing:-.6px}b span{color:var(--orange)}svg{width:38px}small,p,#count{color:#abb0b5;line-height:1.5}small{display:block;font-size:13px}
+button,input,select{font:inherit;background:#24272b;border:1px solid #393d42;padding:10px 16px;border-radius:8px;color:inherit}button{cursor:pointer;font-weight:600}button:hover{border-color:var(--orange);color:var(--orange)}button:disabled{opacity:.42;cursor:default}.primary,.primary:hover{color:#25180e;background:var(--orange);border-color:transparent}.primary:hover{background:#ffb688}
+#count,.key,.push{margin-left:auto}main{max-width:1050px;margin:36px auto;display:grid;grid-template-columns:205px 1fr;gap:48px;padding:0 28px}
+nav strong,.bar{display:block;font-size:11px;color:#949ba2;text-transform:uppercase;letter-spacing:1.7px;font-weight:700;margin:20px 12px 9px}nav strong:first-child{margin-top:0}
+nav button{width:100%;padding:9px 12px;border:none;background:none;color:#c1c5ca;text-align:left;font-weight:500}nav button.active{background:#392b24;color:var(--orange);box-shadow:inset 3px 0 var(--orange)}nav button span{margin-left:auto;font-size:12px;opacity:.75}
+h1{font-size:30px;letter-spacing:-1px;margin:0}p{margin:6px 0 22px}input{width:215px;background:#1b1e21}
+.row{padding:15px 20px;border-bottom:1px solid var(--line);min-height:67px;background:#1d2023;font-weight:500}.row:last-child{border:none}.row:hover{background:#222529}.key{min-width:85px;padding:7px 13px;font-size:14px;box-shadow:0 3px #101113;background:#303439;border-color:#484d53}.changed{color:var(--orange);border-color:#ad6a40}
+article{border-radius:13px;overflow:hidden;border:1px solid var(--line)}.bar{display:flex;margin:0;padding:13px 20px;background:#25282c}em{font-style:normal;font-size:12px;color:var(--orange)}footer{margin-top:18px}dialog{background:#202327;border:1px solid #45494d;border-radius:16px;width:420px;padding:28px}dialog::backdrop{background:#08090bbd}h2{margin:0 0 12px}select{max-width:100%}details{font-size:14px;color:#abb0b5;margin-top:24px;line-height:1.6}summary{cursor:pointer}#list:empty:after{content:'No matching actions';display:block;padding:25px}
+@media(max-width:760px){main{display:block;margin:15px auto;padding:0 14px}nav{display:flex;overflow:auto;white-space:nowrap;margin-bottom:20px}nav strong,nav span,header small,#count{display:none}section{flex-wrap:wrap}header{padding:10px;height:auto;gap:6px}header button{padding:9px;font-size:13px}header b{margin-right:auto}input{width:100%}}
+#guide{margin:0 0 18px;font-size:13px}#guide summary{color:var(--orange)}#guide p{margin:8px 0}
+header{position:sticky;top:0;z-index:2}nav{align-self:start}.row>div{min-width:0;overflow-wrap:anywhere}
+.key{white-space:nowrap}.key:focus-visible,button:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+dialog{max-width:94vw;color:#fff}dialog p{overflow-wrap:anywhere}button[hidden]{display:none}
+@media(max-width:760px){nav button{width:auto;flex:none}header svg{display:none}header b{font-size:17px}header{flex-wrap:wrap}main>div{min-width:0}.row{padding:13px}.key{min-width:70px}nav button span{display:none}}
+#alerts button{font-size:13px;padding:7px 12px}
+#changes,#alerts:not(:empty){background:#1d2023;border:1px solid var(--line);padding:12px 16px;margin:0 0 16px;border-radius:10px}
+#alerts:not(:empty){border-color:#cc8158;color:#ffd2b5;scroll-margin-top:110px}
+#alerts p{margin:8px 0}#changes summary{color:#c5e4d4}#changes ol{padding-left:18px;max-height:230px;overflow:auto}
+#changes li{padding:3px 0}#promptText{white-space:pre-line;max-height:45vh;overflow:auto}
+#save:disabled{opacity:.65}main>div{min-width:0}
+ .bar,.row{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,112px);gap:14px}
+.bar span{text-align:center}.row .key{margin:0;width:100%;min-width:0;padding:8px 2px}
+.key.empty{background:transparent;border:1px dashed #60676d;box-shadow:none;color:#abb3ba}
+.key.empty:hover{color:var(--orange);border-color:var(--orange)}
+#clearKey{color:var(--orange)}dialog footer{flex-wrap:wrap}
+@media(max-width:900px){.bar,.row{grid-template-columns:minmax(0,1fr) repeat(2,95px);gap:8px}}
+@media(max-width:520px){.bar,.row{padding:12px 9px;grid-template-columns:minmax(0,1fr) repeat(2,81px);gap:5px}.bar{font-size:10px;letter-spacing:.5px}.row .key{font-size:12px}.row{font-size:14px}dialog footer button{padding:9px}}
+.fovEdit{display:block;margin-top:7px;color:var(--orange);background:transparent;border:0;padding:0;font-size:13px;text-align:left}
+#fovs label{display:block;flex:1;min-width:0;color:#cbd0d5;font-size:14px}
+#fovs input{display:block;width:100%;margin-top:6px}
+#fovs .fields{display:flex;gap:14px}
+#fovError{color:var(--orange);font-size:13px;margin:10px 0 0}
+.sharedPanel{margin:0;color:inherit;font:inherit}
+.sharedPanel summary{background:#25282c;padding:16px 20px;color:var(--orange);font-weight:600}
+.sharedPanel summary:hover{background:#303439}
+.sharedPanel summary small{margin:5px 0 0 17px;font-weight:400}
+#auto details{margin:0 0 14px;border-radius:12px;border:1px solid var(--line);background:#1d2023;overflow:hidden;color:inherit}
+#auto summary{background:#25282c;padding:14px 18px;font-size:15px;font-weight:600}
+#auto summary::marker{color:var(--orange)}
+.setting{display:grid;grid-template-columns:1fr 115px 52px;align-items:center;gap:12px;padding:13px 18px;border-top:1px solid var(--line)}
+.setting label{font-weight:600}.setting small{font-weight:400}.setting code{color:#93bdba;font-size:12px}
+.setting input{width:100%;padding:8px}.setting input[type=checkbox]{accent-color:var(--orange);height:20px;width:20px;justify-self:end}
+.setting button{padding:6px;font-size:12px;background:none}
+.setting :invalid{border-color:#ff886e}
+#auto textarea,#auto pre{width:100%;padding:14px;margin:0;background:#15181b;color:#d5e5e4;border:none;font:13px/1.6 Consolas,monospace;overflow:auto;max-height:440px}
+#auto textarea{resize:vertical;min-height:120px}
+.setting.custom{grid-template-columns:1fr 60px}.custom textarea{grid-column:1/-1}
+#autoError{color:var(--orange);margin-bottom:10px}
+@media(max-width:540px){.setting{grid-template-columns:1fr 58px;padding:12px;gap:6px}.setting label{grid-column:1/-1}.setting input[type=checkbox]{justify-self:start}.setting.custom label{grid-column:auto}}
+#reset{color:var(--orange);border-color:#775039}
+@media(max-width:520px){header b{flex-basis:100%}header button{font-size:12px;padding:8px}header{justify-content:space-between}}
+</style>
+<header><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#ffa26a"/><path stroke="#25180e" stroke-width="4" d="M8 13h24M14 13v15M22 18v10M22 20h9M22 26h6"/></svg><b>TFC <span>QuickConfig</span><small style="font-weight:400;letter-spacing:0">Team Fortress Classic</small></b><span id=count></span><button id=undo>Undo</button><button id=reset title="Load Errorist’s key bindings, class scripts and Autoexec settings">Errorist Default</button><button class=primary id=save>Export config ↓</button></header>
+<main><nav></nav><div><section><h1></h1><input class=push type=search placeholder="Search all actions or keys" aria-label="Search all actions or keys"></section><p id=hint></p>
+<div id="alerts" role="alert"></div>
+<details id="changes" hidden><summary></summary><ol></ol></details>
+<details id="guide"><summary>Full config · 9 classes · 34 files</summary>
+<p>Download a ZIP with shared settings, binds, scripts and all nine classes. This replaces existing key assignments. Back up your tfc folder first. See installation steps below.</p></details><div id="autoError" role="alert"></div><div id="auto" hidden></div><article><div class=bar><span style="text-align:left">Action</span><span>Primary</span><span>Secondary</span></div><div id=list></div></article>
+<details><summary>How to install your config</summary>Export the ZIP and extract it. Back up your existing tfc folder first. Merge the exported tfc folder into your Half-Life folder, replacing matching files. Restart the game. The export includes all original scripts. Changes are saved in this browser when local storage is available. The template resets binds on launch and includes custom movement scripts, class announcements and mouse default sensitivity 1.1. Check server rules for scripts. Use a backup to restore your previous setup.</details>
+</div></main>
+<dialog><h2></h2><p id=promptText></p><select aria-label="Choose a key"></select><footer><button id=clearKey hidden>Clear</button><button id=cancel>Cancel</button><button class="primary push" id=accept>Assign</button></footer></dialog>
+<dialog id="fovs" aria-labelledby="fovTitle"><form id="fovForm">
+<h2 id="fovTitle">Toggle zoom</h2>
+<p>Start at your normal field of view. Press the zoom key to switch between these two values across all classes.</p>
+<div class="fields"><label>Normal FOV<input id="normal" type="number" min="1" max="179" required></label><label>Zoom FOV<input id="zoom" type="number" min="1" max="179" required></label></div>
+<div id="fovError" role="alert"></div>
+<footer><button type="button" id="cancelFov">Cancel</button><button class="primary push">Apply</button></footer></form></dialog>
+<script>
+const [files,rows]=/*DATA*/;
+const $=s=>document.querySelector(s),nav=$('nav'),search=$('input'),dialog=$('dialog'),picker=$('select'),accept=$('#accept'),historyStack=[];
+// Pair existing duplicate actions, retaining their original data offsets and storage indices.
+const originalCount=rows.length;
+for(let i=0;i<originalCount;i++){
+ const r=rows[i];
+ if(r.secondary)continue;
+ const duplicate=rows.findIndex((x,j)=>j>i&&j<originalCount&&x.scope===r.scope&&x.group===r.group&&x.commands.join('|')===r.commands.join('|'));
+ r.alt=duplicate<0?rows.length:duplicate;
+ if(duplicate<0)rows.push({...r,key:'',extra:true});
+ Object.assign(rows[r.alt],{secondary:true,parent:i});
+}
+let group='Movement',keys=rows.map(r=>r.key),target=null;
+const legacyKey='tfc.keys.layout.v1',storageKey='tfc.keys.layout.v3';
+const legacyIds=[":W", ":A", ":S", ":D", ":MOUSE1", ":MOUSE5", ":MOUSE4", ":SPACE", ":MWHEELDOWN", ":ESCAPE", ":CAPSLOCK", ":END", ":I", ":SHIFT", ":K", ":CTRL", ":TAB", ":`", ":~", ":P", ":O", ":U", ":Y", ":1", ":2", ":3", ":4", ":5", ":6", ":7", ":8", ":9", ":0", ":C", ":MOUSE2", ":H", ":Q", ":X", ":Z", ":E", ":R", ":T", ":V", ":N", ":M", ":MWHEELUP", ":F", ":F12", ":\\", "Demoman:MOUSE3", "Demoman:X", "Demoman:H", "Demoman:MOUSE2", "Demoman:G", "Engineer:E", "Engineer:MOUSE2", "Engineer:K", "Engineer:L", "Engineer:J", "Heavy:PGUP", "Medic:MOUSE2", "Medic:C", "Pyro:MOUSE2", "Sniper:MOUSE2", "Soldier:C", "Soldier:G", "Soldier:MOUSE3", "Soldier:MOUSE2", "Spy:MOUSE1", "Spy:PGUP", "Spy:PGDN", ":F1", ":F2", ":F3", ":F4", ":F5", ":F6", ":F7", ":F8", ":F9", ":F10", ":F11", ":UPARROW", ":DOWNARROW", ":LEFTARROW", ":RIGHTARROW", ":BACKSPACE", ":'", ":KP_END", ":KP_DOWNARROW", ":KP_PGDN", ":KP_LEFTARROW", ":KP_5", ":KP_RIGHTARROW", ":KP_HOME", ":KP_UPARROW", ":KP_PGUP", ":KP_INS", ":ALT"];
+// The first release stored primary keys followed by optional secondary slots.
+function upgrade(old){
+ const offsets=new Map();let extra=legacyIds.length;
+ for(const [i,id] of legacyIds.entries()){
+  if(offsets.has(id))continue;
+  const other=id===':SPACE'?':MWHEELDOWN':id===':`'?':~':null;
+  offsets.set(id,[i,other?legacyIds.indexOf(other):extra++]);
+  if(other)offsets.set(other,[legacyIds.indexOf(other)]);
+ }
+ return rows.map(r=>{
+  const base=r.secondary?rows[r.parent]:r;
+  const slot=offsets.get(base.scope+':'+base.key)||offsets.get(':'+base.key);
+  return old[slot?.[Number(!!r.secondary)]]??r.key;
+ });
+}
+const defaultFov=[110,45],fovStorage=legacyKey+'.fov';
+let fov=defaultFov;
+function validFov(v){
+ return Array.isArray(v)&&v.length===2&&v.every(n=>Number.isInteger(n)&&n>0&&n<180)&&v[0]!==v[1];
+}
+try{const saved=JSON.parse(localStorage.getItem(fovStorage));if(validFov(saved))fov=saved}catch{}
+const fovChanges=()=>fov.flatMap((v,i)=>v===defaultFov[i]?[]:[(i?'Zoom':'Normal')+' FOV · '+defaultFov[i]+'° → '+v+'°']);
+function editFov(){
+ $('#normal').value=fov[0];$('#zoom').value=fov[1];$('#fovError').textContent='';
+ $('#fovs').showModal();$('#normal').select();
+}
+$('#cancelFov').onclick=()=>$('#fovs').close();
+$('#fovForm').onsubmit=e=>{
+ e.preventDefault();
+ const values=[$('#normal').valueAsNumber,$('#zoom').valueAsNumber];
+ if(!validFov(values)){$('#fovError').textContent='Choose two different whole numbers from 1 to 179.';return}
+ if(values.some((v,i)=>v!==fov[i]))commit(keys,values);
+ $('#fovs').close();
+};
+function remember(){
+ try{localStorage.setItem(autoStorage,JSON.stringify(settings))}catch{}
+ try{localStorage.setItem(fovStorage,JSON.stringify(fov))}catch{}
+ try{localStorage.setItem(storageKey,JSON.stringify(keys))}catch{}
+}
+for(const r of rows)if(r.group==="Chat"||r.group==="Callouts")r.group="Comms";
+const groups={'Shared keys':['Movement','Combat','Comms','General','Slots'],'Settings':['Autoexec'],'Classes':['Scout','Sniper','Soldier','Demoman','Medic','Heavy','Pyro','Spy','Engineer']};
+const title=g=>({General:'Other',Slots:'Number Slots',Combat:'Combat'}[g]||g);
+const num='INS END DOWNARROW PGDN LEFTARROW 5 RIGHTARROW HOME UPARROW PGUP'.split(' ').map(x=>'KP_'+x);
+const pretty=k=>!k?"None":num.includes(k)?'Num '+num.indexOf(k):({MWHEELDOWN:'Wheel ↓',MWHEELUP:'Wheel ↑',UPARROW:'↑',DOWNARROW:'↓',LEFTARROW:'←',RIGHTARROW:'→'}[k]||k.replace('MOUSE','Mouse ').replace('KP_','Num ').replace(/^([A-Z])([A-Z]+)$/,(_,a,b)=>a+b.toLowerCase()));
+const options=[...new Set([...keys.filter(Boolean),...'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789,./[]-=',...('MOUSE3 PGUP PGDN ENTER PAUSE KP_SLASH UPARROW DOWNARROW LEFTARROW RIGHTARROW HOME INS DEL KP_PLUS KP_MINUS KP_ENTER KP_DEL * MWHEELUP MWHEELDOWN'.split(' ')),...Array.from({length:12},(_,i)=>'F'+(i+1))])].sort();
+try{
+ let saved=JSON.parse(localStorage.getItem(storageKey));
+ // Drop the retired Heavy Page Up action and its optional secondary slot.
+ const v2=JSON.parse(localStorage.getItem('tfc.keys.layout.v2'));
+ if(!saved&&Array.isArray(v2)&&v2.length===206)saved=v2.filter((_,i)=>i!==60&&i!==161);
+ const old=JSON.parse(localStorage.getItem(legacyKey));
+ if(!saved&&Array.isArray(old))saved=upgrade(old);
+ if(Array.isArray(saved)){
+  if(saved.length===originalCount)saved.push(...keys.slice(originalCount));
+  const used=saved.map((k,i)=>k&&rows[i]?.scope+':'+k).filter(Boolean);
+  if(saved.length===rows.length&&saved.every((k,i)=>options.includes(k)||(k===''&&rows[i].secondary))&&new Set(used).size===used.length)keys=saved;
+ }
+}catch{}
+options.forEach(k=>picker.add(new Option(pretty(k),k)));
+function el(parent,tag,str,cls=''){let e=document.createElement(tag);e.textContent=str;e.className=cls;parent.append(e);return e}
+for(let [category,items] of Object.entries(groups)){
+ el(nav,'strong',category);
+ for(let g of items){let b=el(nav,'button',title(g));b.dataset.g=g;if(category==='Shared keys')el(b,'span',rows.filter(r=>!r.secondary&&r.group===g).length);b.onclick=()=>{group=g;search.value='';render();scrollTo(0,0)}}
+}
+// A shared swap moves both columns of the key map across all classes.
+// Class edits move only that class. The original shared/class pairs are intentional.
+function move(layout,i,k){
+ const scope=rows[i].scope,old=layout[i];
+ if(!old||!k)return layout.map((v,j)=>i===j?k:v);
+ return layout.map((v,j)=>scope&&rows[j].scope!==scope?v:v===old?k:v===k?old:v);
+}
+function conflicts(layout){
+ const shared=new Map(),issues=[];
+ rows.forEach((r,i)=>{if(!r.scope&&layout[i])shared.set(layout[i],r)});
+ rows.forEach((r,i)=>{
+  const base=shared.get(layout[i]);
+  if(r.scope&&base&&(base.secondary||r.secondary||base.key!==r.key))
+   issues.push({i,text:r.scope+' / '+pretty(layout[i])+' — '+r.label+' would replace '+base.label+'.'});
+ });
+ return issues;
+}
+function changes(from,to){
+ return rows.flatMap((r,i)=>to[i]===from[i]?[]:[
+  (r.scope||'Shared')+' · '+r.label+(r.secondary?' (secondary)':'')+'   '+pretty(from[i])+' → '+pretty(to[i])
+ ]);
+}
+const autoPath='tfc/Configurations/Autoexec.cfg',autoStorage='tfc.quickconfig.auto.v1';
+const defaults=Object.fromEntries([...files[autoPath].matchAll(/^(\w+)[ \t]+"([^"]+)"/gm)].map(m=>[m[1],m[2]]));
+defaults.zoom_fov='45';defaults.custom='';
+const sections=[
+ ['Network rates',true,[
+ ['rate','Bandwidth rate','Requested receive bandwidth in bytes per second.','int'],
+ ['cl_cmdrate','Command rate','Outgoing commands per second.','int'],
+ ['cl_updaterate','Update rate','Requested server updates per second.','int'],
+ ['ex_interp','Interpolation','Time in seconds between received snapshots and displayed positions.','num']]],
+ ['Mouse and view',true,[
+ ['sensitivity','Mouse sensitivity','Mouse movement multiplier.','positive'],
+ ['default_fov','Normal FOV','Starting field of view in degrees. Also used by Toggle zoom.','fov'],
+ ['zoom_fov','Zoom FOV','Alternate view for the zoom key. Stored in Scripts.cfg.','fov'],
+ ['cl_bob','Weapon bob','Use 0.01 for weapon movement or 0 to disable it.','0.01']]],
+ ['Frame rate and display',true,[
+ ['fps_max','FPS limit','Starting cap. Heavy’s FPS toggle still selects 200 or 239.5.','num'],
+ ['fps_override','FPS override','Allow a frame rate above the standard cap.','1'],
+ ['gl_vsync','VSync','Synchronize rendering with the display refresh.','1'],
+ ['hud_fastswitch','Fast weapon switch','Select weapons without the extra confirmation when available.','1'],
+ ['hud_centerid','Center player ID','Show player identification near the center.','1'],
+ ['net_graph','Network graph','Show graph mode 3 on startup.','3'],
+ ['tfc_newmodels','New player models','Turn off to use the older TFC models.','1']]],
+ ['Tracers',false,[
+ ['green','Green tracers','Switch between the green preset and neutral white. Customize the channels below.','preset'],
+ ['tracerred','Red','Red channel intensity.','num'],['tracergreen','Green','Green channel intensity.','num'],['tracerblue','Blue','Blue channel intensity.','num'],
+ ['traceralpha','Opacity','Tracer visibility from 0 to 1.','alpha'],['tracerlength','Length','Length of each streak.','num'],
+ ['tracerspeed','Speed','Travel speed of the visual effect.','positive'],['traceroffset','Offset','Starting offset of the tracer.','signed']]],
+ ['Audio',false,[
+ ['_snd_mixahead','Audio buffer','Mix-ahead time in seconds.','num'],
+ ['s_rolloff','Rolloff','Sound attenuation with distance.','num'],['s_doppler','Doppler','Pitch shift strength.','num'],
+ ['s_distance','Distance','Audio distance scale.','num'],['s_min_distance','Minimum distance','Near-field distance setting.','num'],
+ ['s_dsp_3d','3D processing','Legacy audio processing.','1'],['hisound','High quality audio','Request higher quality sound.','1'],
+ ['s_a3d','A3D','Legacy hardware audio option.','1'],['s_eax','EAX','Legacy environmental audio option.','1']]],
+ ['Custom commands',false,[['custom','Additional commands','One command per line. Runs last on startup and class reload. Only use commands you trust.','text']]]
+];
+const fields=sections.flatMap(s=>s[2]),rgb=['tracerred','tracergreen','tracerblue'];
+const controls=new Map();
+let settings={};
+function current(id){
+ if(id==='default_fov'||id==='zoom_fov')return String(fov[Number(id==='zoom_fov')]);
+ if(id==='green')return rgb.every(k=>Number(current(k))===Number(defaults[k]))?'1':'0';
+ return settings[id]??defaults[id];
+}
+function checkValue(id,v,type){
+ if(typeof v!=='string')return false;
+ if(type==='text')return /^[\x20-\x7e\t\n]*$/.test(v)&&v.length<=8192;
+ if(!isNaN(+type))return v==='0'||v===type;
+ if(!/^-?(?:\d+\.?\d*|\.\d+)$/.test(v)||v.length>16)return false;
+ const n=Number(v);
+ return type==='signed'||(type==='int'?Number.isInteger(n)&&n>0:type==='positive'?n>0:type==='alpha'?n>=0&&n<=1:n>=0);
+}
+try{
+ const saved=JSON.parse(localStorage.getItem(autoStorage));
+ for(const [id,,,type] of fields)if(!['preset','fov'].includes(type)&&checkValue(id,saved?.[id],type))settings[id]=saved[id];
+}catch{}
+function autoText(){
+ let text=files[autoPath].replace(/^(\w+)([ \t]+)"([^"]+)"/gm,(line,id,gap)=>id==='setinfo'?line:id+gap+'"'+current(id)+'"');
+ if(settings.custom)text+='\r\n// Custom commands\r\n'+settings.custom.replace(/\n/g,'\r\n')+'\r\n';
+ return text;
+}
+const settingChanges=()=>Object.entries(settings).map(([id,v])=>id==='custom'?'Custom commands edited':id+' · '+defaults[id]+' → '+v);
+function updateAuto(){
+ for(const [id,{input,reset}] of controls){
+  const value=current(id);
+  if(input.type==='checkbox')input.checked=value!=='0';
+  else input.value=value;
+  reset.disabled=id==='green'?current(id)==='1':value===defaults[id];
+ }
+ $('#cfgPreview').textContent=autoText();
+ $('#autoError').textContent='';
+}
+function counters(){
+ const n=rows.filter((r,i)=>keys[i]!==r.key).length+fovChanges().length+settingChanges().length;
+ $('#count').textContent=n?n+' changed':'Preset active';$('#undo').disabled=!historyStack.length;
+}
+function applyInput(id,reset=false){
+ let next={...settings},views=fov.slice();
+ const {input,type}=controls.get(id);
+ const v=reset?defaults[id]:input.type==='checkbox'?(input.checked?type:'0'):input.value;
+ if(type==='preset'){
+  rgb.forEach(k=>{if(reset||input.checked)delete next[k];else next[k]='1'});
+ }else if(type==='fov'){
+  const idx=Number(id==='zoom_fov');
+  views[idx]=+v;
+  if(!validFov(views))return 'Choose two different whole-number FOVs from 1 to 179.';
+ }else{
+  if(!checkValue(id,v,type))return type==='text'?'Use plain ASCII commands, up to 8,192 characters.':type==='int'?'Enter a positive whole number.':type==='alpha'?'Enter a value from 0 to 1.':'Enter a valid number for this setting.';
+  if(v===defaults[id])delete next[id];else next[id]=v;
+ }
+ if(reset||type==='preset'||input.type==='checkbox'||!input.editing)historyStack.push({keys,fov,settings});
+ input.editing=!reset;
+ settings=next;fov=views;remember();review();counters();
+ if(reset||type==='preset')updateAuto();
+ else{
+  $('#cfgPreview').textContent=autoText();
+  controls.get(id).reset.disabled=current(id)===defaults[id];
+  if(rgb.includes(id)){
+   controls.get('green').input.checked=current('green')==='1';
+   controls.get('green').reset.disabled=current('green')==='1';
+  }
+ }
+ return '';
+}
+for(const [name,open,items] of sections){
+ const card=el($('#auto'),'details','');card.open=open;el(card,'summary',name);
+ for(const [id,label,hint,type] of items){
+  const row=el(card,'div','','setting'+(id==='custom'?' custom':''));
+  const lab=el(row,'label',label);lab.htmlFor='cfg-'+id;
+  if(!['green','custom','zoom_fov'].includes(id))el(lab,'code','  '+id);
+  el(lab,'small',hint);
+  const input=el(row,type==='text'?'textarea':'input','');input.id=lab.htmlFor;
+  if(type!=='text'){
+   input.type=type==='preset'||!isNaN(+type)?'checkbox':'number';
+   input.step=['int','fov'].includes(type)?'1':'any';
+  }
+  const reset=el(row,'button','Reset');reset.title='Errorist Default · '+(defaults[id]||'Restore');
+  reset.setAttribute('aria-label','Reset '+label);
+  if(type==='text')row.append(input);
+  controls.set(id,{input,type,reset});
+  input.oninput=()=>{
+   input.setCustomValidity('');
+   const problem=applyInput(id);
+   input.setCustomValidity(problem);
+   $('#autoError').textContent=problem;
+   if(problem){$('#save').disabled=true;input.reportValidity()}
+  };
+  input.onblur=()=>{
+   input.editing=false;
+   if(!input.validity.valid){input.setCustomValidity('');input.value=current(id);review();$('#autoError').textContent='Invalid entry reverted to the last saved value.'}
+  };
+  reset.onclick=()=>{$('#autoError').textContent=applyInput(id,true)};
+ }
+}
+const previewCard=el($('#auto'),'details','');
+el(previewCard,'summary','Live preview · Configurations/Autoexec.cfg');
+el(previewCard,'pre','').id='cfgPreview';
+function review(){
+ const issues=conflicts(keys),alerts=$('#alerts'),panel=$('#changes');
+ alerts.replaceChildren();$('#save').disabled=issues.length>0;
+ if(issues.length){
+  el(alerts,'strong','Resolve before exporting');
+  for(const {i,text} of issues){
+   const box=el(alerts,'div','');el(box,'p',text);
+   el(box,'button','Reassign '+rows[i].label).onclick=()=>capture(i);
+   const linked=rows[i].secondary?-1:rows.findIndex(r=>!r.scope&&r.key===rows[i].key);
+   const choices=[linked<0?null:keys[linked],rows[i].key,...'GJBLHOPIK',...options];
+   const fix=choices.find(k=>k&&k!==keys[i]&&!rows.some((r,j)=>r.scope===rows[i].scope&&keys[j]===k)&&!conflicts(move(keys,i,k)).some(a=>a.i===i));
+   if(fix)el(box,'button','Move to '+pretty(fix)).onclick=()=>commit(move(keys,i,fix));
+  }
+ }
+ const items=changes(rows.map(r=>r.key),keys).concat(fovChanges(),settingChanges());
+ panel.hidden=!items.length;
+ $('#changes summary').textContent='Review '+items.length+' change'+(items.length===1?'':'s')+' · 9 classes checked';
+ const list=$('#changes ol');list.replaceChildren();
+ items.forEach(msg=>el(list,'li',msg));
+
+}
+function preview(next,label){
+ const diff=changes(keys,next),problems=conflicts(next);
+ $('#promptText').textContent=[...diff,...(problems.length?['','Resolve these before export',...problems.map(p=>p.text)]:['','No new key conflicts across all 9 classes.'])].join('\n');
+ accept.hidden=false;accept.textContent=label;
+ accept.onclick=()=>{
+  if(diff.length)commit(next);
+  dialog.close();
+  if(problems.length)$('#alerts').scrollIntoView({block:'center'});
+ };
+}
+const expandedClasses=new Set();
+function render(){
+ review();
+ let q=search.value.trim().toLowerCase(),list=$('#list');list.replaceChildren();
+ nav.querySelectorAll('button').forEach(b=>b.classList.toggle('active',!q&&b.dataset.g===group));
+ $('h1').textContent=q?'Search results':title(group);
+ $('#hint').textContent=q?'Select a key to change it.':groups.Classes.includes(group)?'Edit these actions for this class only. Shared controls are listed separately below.':group==='Comms'?'Active in all classes. The rq message goes to public chat.':'Shared swaps move matching class bindings too. Review all changes before applying.';
+ counters();
+ const isAuto=group==='Autoexec';
+ search.hidden=isAuto;
+ $('article').hidden=isAuto;
+ $('#auto').hidden=!isAuto;
+ if(isAuto){
+  $('#hint').textContent='Changes save locally and apply to all classes. Servers may limit the rates you request.';
+  updateAuto();return;
+ }
+ const inClass=!q&&groups.Classes.includes(group);
+ let sharedPanel;
+ const overrides=new Set(keys.filter((_,i)=>rows[i].scope===group));
+
+ rows.map((r,i)=>({r,i})).sort((a,b)=>inClass?Number(!!b.r.scope)-Number(!!a.r.scope):0).forEach(({r,i})=>{
+ if(r.secondary)return;
+ const alt=keys[r.alt];
+ let k=keys[i];if(q?![r.label,k,pretty(k),alt,pretty(alt),r.group,r.description,...r.commands].join(' ').toLowerCase().includes(q):inClass?(r.scope?r.scope!==group:overrides.has(k)&&(!alt||overrides.has(alt))):r.group!==group)return;
+ let action=r.label;
+ if(inClass&&r.scope&&!list.querySelector('[data-section=class]')){
+  el(list,'div',group+' actions','bar').dataset.section='class';
+ }
+ if(inClass&&!r.scope&&!sharedPanel){
+  const cls=group;
+  sharedPanel=el(list,'details','','sharedPanel');
+  sharedPanel.dataset.section='shared';
+  sharedPanel.open=expandedClasses.has(cls);
+  const summary=el(sharedPanel,'summary','Shared Controls');
+  el(summary,'small','Changes here apply across all nine classes.');
+  sharedPanel.ontoggle=()=>{
+   if(!sharedPanel.isConnected)return;
+   if(sharedPanel.open)expandedClasses.add(cls);else expandedClasses.delete(cls);
+  };
+ }
+ let item=el(sharedPanel||list,'div','', 'row'),label=el(item,'div',action);
+ label.title=r.commands.join(' / ');
+ if(r.commands[0]==='zv'){
+  const edit=el(label,'button','FOV '+fov[0]+'° ↔ '+fov[1]+'° · Edit','fovEdit');
+  edit.onclick=editFov;
+ }
+ let overlaps=rows.filter((a,j)=>j!==i&&keys[j]===k&&(!a.scope||!r.scope));
+ let note=q?[title(r.group)]:inClass?[r.scope?group+' only':'Shared / '+title(r.group)]:[];
+ if(r.commands[0]==='+Fire'&&overlaps.some(a=>a.scope==='Spy'&&a.commands[0]==='+spyattack')){
+  note.push('Spy uses a custom fire script that tries to restore your last disguise on release.');
+  overlaps=overlaps.filter(a=>a.commands[0]!=='+spyattack');
+ }
+ if(overlaps.length&&!inClass&&!r.scope)note.push('Also used by '+overlaps.map(a=>a.scope||a.label).join(', '));
+ if(r.description)note=q?[r.scope,r.description]:[r.description];
+ if(note.length)el(label,'small',note.join(' · '));
+ if(k!==r.key)el(label,'em','Was '+pretty(r.key));
+ for(const j of [i,r.alt]){
+  const value=keys[j],second=j!==i;
+  if(inClass&&!r.scope&&value&&overrides.has(value)){el(item,'small','Overridden');continue}
+  const b=el(item,'button',value?pretty(value):'+ Add','key'+(!value?' empty':value!==rows[j].key?' changed':''));
+  b.setAttribute('aria-label',action+' — '+(second?'Secondary':'Primary')+' — '+pretty(value));
+  b.onclick=()=>capture(j);
+ }
+ })
+}
+
+function commit(next,values=fov,config=settings){historyStack.push({keys,fov,settings});settings=config;keys=next;fov=values;remember();render()}
+$('#undo').onclick=()=>{({keys,fov,settings}=historyStack.pop());remember();render()};
+search.oninput=render;
+$('#cancel').onclick=()=>dialog.close();
+$('#reset').onclick=()=>{target=null;$('#clearKey').hidden=true;accept.hidden=false;picker.hidden=true;$('h2').textContent='Load Errorist Default?';$('#promptText').textContent='Load Errorist’s controls for all nine classes, mouse sensitivity 1.1, 110° / 45° zoom, network rates and other Autoexec settings. This replaces your edits and clears added commands. Undo brings them back.';accept.textContent='Load preset';accept.onclick=()=>{commit(rows.map(r=>r.key),defaultFov,{});dialog.close()};dialog.showModal()};
+function capture(i){
+ $('#clearKey').hidden=!rows[i].secondary||!keys[i];
+ $('#clearKey').onclick=()=>{commit(move(keys,i,''));dialog.close()};
+ target=i;picker.hidden=false;picker.value=keys[i];$('h2').textContent=(rows[i].secondary?'Secondary · ':'Primary · ')+rows[i].label+(groups.Classes.includes(group)&&!rows[i].scope?' (all classes)':'');accept.hidden=true;
+ $('#promptText').textContent='Press a key, click a mouse button outside this box, scroll the wheel, or choose below. Esc cancels.';
+ dialog.showModal();$('#cancel').focus()
+}
+function choose(k){
+ if(!options.includes(k))return;
+ picker.value=k;
+ if(!keys[target]){
+  const clash=rows.findIndex((r,j)=>r.scope===rows[target].scope&&keys[j]===k);
+  if(clash>=0){
+   accept.hidden=true;
+   $('#promptText').textContent=pretty(k)+' is already assigned to '+rows[clash].label+'. Choose a free key or move that binding first.';
+   return;
+  }
+ }
+ const next=move(keys,target,k);
+ preview(next,k===keys[target]?'Keep key':changes(keys,next).length>1?'Swap':'Assign');
+}
+picker.onchange=()=>choose(picker.value);
+dialog.onclose=()=>{accept.hidden=false;target=null};
+window.addEventListener('keydown',e=>{
+ if(!dialog.open||target===null||e.key==='Escape'||e.key==='Tab')return;
+ if(e.target===picker&&['ArrowDown','ArrowUp','Enter'].includes(e.key))return;
+ e.preventDefault();if(e.repeat)return;
+ if(e.key==='Enter'&&!accept.hidden){accept.click();return}
+ let c=e.code.replace(/^(Shift|Control|Alt)(Left|Right)$/,'$1');
+ choose(({Space:'SPACE',Control:'CTRL',ArrowUp:'UPARROW',ArrowDown:'DOWNARROW',ArrowRight:'RIGHTARROW',ArrowLeft:'LEFTARROW',Insert:'INS',Delete:'DEL',PageDown:'PGDN',PageUp:'PGUP',NumpadEnter:'KP_ENTER',NumpadDecimal:'KP_DEL',NumpadAdd:'KP_PLUS',NumpadSubtract:'KP_MINUS',NumpadMultiply:'*',NumpadDivide:'KP_SLASH'}[c]||(/^Numpad\d$/.test(c)?num[+c.at(-1)]:e.key.length===1?e.key:c)).toUpperCase())
+});
+window.addEventListener('mousedown',e=>{if(dialog.open&&target!==null&&(e.button||e.target===dialog)){e.preventDefault();choose('MOUSE'+[1,3,2,4,5][e.button])}});
+window.addEventListener('mouseup',e=>{if(dialog.open&&e.button>=3)e.preventDefault()});
+window.oncontextmenu=e=>{if(dialog.open)e.preventDefault()};
+window.addEventListener('wheel',e=>{if(dialog.open&&target!==null){e.preventDefault();choose(e.deltaY>0?'MWHEELDOWN':'MWHEELUP')}},{passive:false});
+render();
+</script>
+<script>
+function archive(){
+ if(conflicts(keys).length)throw Error('Unresolved class conflicts');
+ const edits={},body=[],directory=[];
+ rows.forEach((r,i)=>{
+  if(keys[i]===r.key)return;
+  for(const [path,pos,len] of r.refs){
+   const data=files[path],start=data.lastIndexOf('\n',pos)+1;
+   const end=data.indexOf('\n',pos);
+   const limit=end<0?data.length:end+1;
+   const ops=edits[path]??=[];
+   if(!keys[i]){
+    // Only the original second hop and console binds have physical lines to remove.
+    ops.push([start,limit-start,'']);
+   }else if(!r.extra){
+    ops.push([pos,len,keys[i]]);
+   }else if(/^\s*alias\s/i.test(data.slice(start,pos))){
+    // Temporary rebinds inside Spy, Alt and Sniper aliases must cover both keys.
+    const m=data.slice(pos+len).match(/^\s+([^;"\s]+)/);
+    const at=pos+len+m[0].length;
+    ops.push([at,0,'; bind '+keys[i]+' '+m[1]]);
+   }else{
+    const command=data.slice(pos+len,limit).replace(/^"?\s+/,'').trimEnd();
+    const at=limit-(data.slice(start,limit).match(/[\r\n]*$/)[0].length);
+    ops.push([at,0,'\r\nbind    '+('"'+keys[i]+'"').padEnd(16)+command]);
+   }
+  }
+ });
+ const u=n=>[n&255,n>>>8&255],v=n=>[...u(n),...u(n>>>16)],bytes=s=>Uint8Array.from(s,c=>c.charCodeAt(0));
+ let offset=0;
+ for(let [path,data] of Object.entries(files)){
+ for(let [pos,len,key] of (edits[path]||[]).sort((a,b)=>b[0]-a[0]))data=data.slice(0,pos)+key+data.slice(pos+len);
+ if(path===autoPath)data=autoText();
+ if(path==='tfc/Configurations/Scripts/Scripts.cfg')
+  data=data.replace(/^(alias\s+(z[12])\s+"alias zv z[12]; fov )\d+"/gim,(_,prefix,z)=>prefix+fov[z==='z1'?1:0]+'"');
+ let buf=bytes(data),name=bytes(path),crc=-1;
+ for(let x of buf){crc^=x;for(let i=0;i<8;i++)crc=crc>>>1^(crc&1?0xedb88320:0)}
+ let fields=[...u(20),...v(0),...u(0),...u(0x5d8f),...v(~crc),...v(buf.length),...v(buf.length),...u(name.length),...u(0)];
+ let head=new Uint8Array([...v(0x04034b50),...fields,...name]);
+ body.push(head,buf);directory.push(...v(0x02014b50),...u(20),...fields,...v(0),...u(0),...v(0),...v(offset),...name);offset+=head.length+buf.length
+ }
+ let count=Object.keys(files).length;
+ return new Blob([...body,new Uint8Array(directory),new Uint8Array([...v(0x06054b50),...v(0),...u(count),...u(count),...v(directory.length),...v(offset),...u(0)])],{type:'application/zip'})
+}
+$('#save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(archive());a.download='TFC-QuickConfig.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)};
+</script>
