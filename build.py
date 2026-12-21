@@ -16,7 +16,7 @@ actions={
 '+skip':('Skip rocket jump','Fire during a short crouch jump and quickly recenter. Equip the launcher first.'),
 '+qfire':('Quick shotgun','Hold to fire the super shotgun. Release to return to the previous weapon.'),
 'pipedown':('Pipe down','Look down, fire once and recenter. Equip the pipe launcher first.'),
-'lastinv; detpipe; slot5':('Detonate pipes','Switch weapons, detonate deployed pipes and select slot 5.'),
+'detpipe':('Detonate pipes','Detonate deployed pipes without switching weapons.'),
 '+pipe_trap':('Automatic pipe trap','Hold to turn and fire downward. Release to recenter. Equip the pipe launcher first.'),
 'fpstoggle':('FPS toggle','Switch the frame rate cap between 200 and 239.5 FPS.'),
 '+flameon':('Quick flamethrower','Hold to use the flamethrower. Release to switch back.'),
