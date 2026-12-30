@@ -46,3 +46,10 @@ Edit editor.html.in for the interface or template/tfc for configuration defaults
 ## Browser tests
 
 With Python 3.10+, Playwright for Python and Google Chrome installed, run `python test_editor.py`. The tests inspect downloaded ZIP contents without accessing your game installation.
+
+## Importing controls
+Choose Import config and select CFG or plain text files, or a ZIP of CFG files. Processing stays in the browser. Select settings groups and review swaps, class overrides and skipped lines. Apply once to merge into the current layout. Undo restores the previous layout before page reload.
+
+Enhanced mappings translate stock commands to the template scripts. Disable this option to skip translations. Optional simple aliases resolve one direct command. Optional native binds and chat are appended to Autoexec > Additional commands and can override shared bindings. Review those lines before export. Class scripts and existing custom commands can change the final controls. Unknown scripts are never copied. Files are scanned in selection or ZIP directory order, with class scope inferred from class filenames. Exec references are not followed. Select referenced files too. This is a merge, not a full backup restore.
+
+Limits are 16 MB selected, 128 config files, 4 MB decoded file bytes and 15,000 commands. ZIP entries must be stored or deflated and unencrypted. Run python build.py after editing import.js or editor.html.in. Run python test_import.py and python test_editor.py with Playwright and Chrome.

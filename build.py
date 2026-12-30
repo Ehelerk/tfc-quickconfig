@@ -65,5 +65,5 @@ for s in files.values():
  for ref in re.findall(r'(?i)\bexec ([^"\r\n;]+)',s):
   assert 'tfc/'+ref in files,ref
 payload=json.dumps([files,list(rows.values())]).replace('<',r'\u003c')
-(root/'index.html').write_text((root/'editor.html.in').read_text(encoding='utf8').replace('/*DATA*/',payload),encoding='utf8')
+(root/'index.html').write_text((root/'editor.html.in').read_text(encoding='utf8').replace('/*DATA*/',payload).replace('/*IMPORT*/',(root/'import.js').read_text(encoding='utf8')),encoding='utf8')
 print(len(rows),'actions,',len(files),'files')

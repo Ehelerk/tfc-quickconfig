@@ -53,8 +53,20 @@ dialog{max-width:94vw;color:#fff}dialog p{overflow-wrap:anywhere}button[hidden]{
 @media(max-width:540px){.setting{grid-template-columns:1fr 58px;padding:12px;gap:6px}.setting label{grid-column:1/-1}.setting input[type=checkbox]{justify-self:start}.setting.custom label{grid-column:auto}}
 #reset{color:var(--orange);border-color:#775039}
 @media(max-width:520px){header b{flex-basis:100%}header button{font-size:12px;padding:8px}header{justify-content:space-between}}
+header{flex-wrap:wrap;height:auto;min-height:84px;padding-block:10px}
+#importer{width:720px;max-height:92vh;overflow:auto}
+#importer input{width:auto;accent-color:var(--orange)}
+#importer label{display:inline-flex;align-items:center;gap:5px;margin:5px 12px 5px 0}
+#importer pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 Consolas,monospace;color:#d7dfdf;max-height:195px;overflow:auto}
+#importer details{margin:9px 0;border-top:1px solid var(--line);padding-top:9px}
+#importer summary{color:#fff}
+#sourceFiles{max-width:100%;background:#15181b;border:1px dashed #73797e;padding:16px;border-radius:10px}
+#sourceFiles::file-selector-button{padding:8px;border-radius:6px;border:none;margin-right:10px;cursor:pointer}
+#importStatus{color:var(--orange);font-weight:600}
+#importer p{line-height:1.5}
+@media(max-width:600px){#importer{padding:16px}header button{padding:7px}}
 </style>
-<header><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#ffa26a"/><path stroke="#25180e" stroke-width="4" d="M8 13h24M14 13v15M22 18v10M22 20h9M22 26h6"/></svg><b>TFC <span>QuickConfig</span><small style="font-weight:400;letter-spacing:0">Team Fortress Classic</small></b><span id=count></span><button id=undo>Undo</button><button id=reset title="Load Errorist’s key bindings, class scripts and Autoexec settings">Errorist Default</button><button class=primary id=save>Export config ↓</button></header>
+<header><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#ffa26a"/><path stroke="#25180e" stroke-width="4" d="M8 13h24M14 13v15M22 18v10M22 20h9M22 26h6"/></svg><b>TFC <span>QuickConfig</span><small style="font-weight:400;letter-spacing:0">Team Fortress Classic</small></b><span id=count></span><button id=undo>Undo</button><button id=reset title="Load Errorist’s key bindings, class scripts and Autoexec settings">Errorist Default</button><button id=openImport>Import config</button><button class=primary id=save>Export config ↓</button></header>
 <main><nav></nav><div><section><h1></h1><input class=push type=search placeholder="Search all actions or keys" aria-label="Search all actions or keys"></section><p id=hint></p>
 <div id="alerts" role="alert"></div>
 <details id="changes" hidden><summary></summary><ol></ol></details>
@@ -69,6 +81,15 @@ dialog{max-width:94vw;color:#fff}dialog p{overflow-wrap:anywhere}button[hidden]{
 <div class="fields"><label>Normal FOV<input id="normal" type="number" min="1" max="179" required></label><label>Zoom FOV<input id="zoom" type="number" min="1" max="179" required></label></div>
 <div id="fovError" role="alert"></div>
 <footer><button type="button" id="cancelFov">Cancel</button><button class="primary push">Apply</button></footer></form></dialog>
+<dialog id=importer aria-labelledby=importTitle>
+<h2 id=importTitle>Import config</h2>
+<p>Choose CFG files or a ZIP. Files stay on this device. Later entries win within each class or shared layout. Only recognized actions and settings are merged.</p>
+<input id=sourceFiles type=file multiple accept=".cfg,.txt,.zip" aria-label="Config files">
+<div id=importOptions hidden></div>
+<p id=importStatus role=status>Choose a file to preview changes.</p>
+<div id=importReview></div>
+<footer><button id=cancelImport>Cancel</button><button class="primary push" id=applyImport disabled>Apply import</button></footer>
+</dialog>
 <script>
 const [files,rows]=/*DATA*/;
 const $=s=>document.querySelector(s),nav=$('nav'),search=$('input'),dialog=$('dialog'),picker=$('select'),accept=$('#accept'),historyStack=[];
@@ -491,4 +512,5 @@ function archive(){
  return new Blob([...body,new Uint8Array(directory),new Uint8Array([...v(0x06054b50),...v(0),...u(count),...u(count),...v(directory.length),...v(offset),...u(0)])],{type:'application/zip'})
 }
 $('#save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(archive());a.download='TFC-QuickConfig.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)};
+/*IMPORT*/
 </script>
